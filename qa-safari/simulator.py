@@ -14,6 +14,7 @@ import subprocess
 import threading
 import time
 from urllib.parse import unquote, urlsplit
+from urllib.request import urlopen
 from framing import check_results
 
 
@@ -80,7 +81,8 @@ def compare_in_mobile_safari(udid, preview, out):
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
                 self.wfile.write(body)
-            except (FileNotFoundError, ValueError):
+            except (FileNotFoundError, ValueError) as error:
+                print("Missing test resource", route, str(error), flush=True)
                 self.send_error(404)
             except (BrokenPipeError, ConnectionResetError):
                 pass
@@ -106,6 +108,11 @@ def compare_in_mobile_safari(udid, preview, out):
 
     results = {}
     try:
+        with urlopen("http://127.0.0.1:8132/approved/404.html", timeout=10) as page:
+            if reporter.encode() not in page.read():
+                raise RuntimeError(
+                    "The approved preview could not load the photo check."
+                )
         for f in pages:
             results[f.stem] = {}
             for side in ("approved", "live"):

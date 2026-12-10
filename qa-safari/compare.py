@@ -17,7 +17,8 @@ with tarfile.open(
     fileobj=io.BytesIO(subprocess.check_output(["git", "archive", baseline, "public"]))
 ) as archive:
     archive.extractall(temp, filter="data")
-preview = temp / "public"
+# macOS exposes the same temporary directory through /var and /private/var.
+preview = (temp / "public").resolve()
 for a, b in [
     ("about.css", "about-review.css"),
     ("about.js", "about-review.js"),
@@ -52,11 +53,10 @@ def cmd(*args):
 
 print("macOS:", cmd("sw_vers", "-productVersion"), flush=True)
 print(cmd("safaridriver", "--version"), flush=True)
-subprocess.run(["sudo", "safaridriver", "--enable"], check=True)
 caps = {
     "browserName": "Safari",
     "pageLoadStrategy": "normal",
-    "platformName": "iOS" if mobile else "macOS",
+    "platformName": "macOS",
 }
 
 
@@ -67,12 +67,10 @@ def start_driver():
     )
 
 
-proc = start_driver()
 if mobile:
     devices = json.loads(cmd("xcrun", "simctl", "list", "-j", "devices", "available"))[
         "devices"
     ]
-    sdk = cmd("xcrun", "--sdk", "iphonesimulator", "--show-sdk-version")
     choices = sorted(
         [
             (runtime, d["name"], d["udid"])
@@ -82,7 +80,6 @@ if mobile:
             if d["name"].startswith("iPhone") and d.get("isAvailable", True)
         ],
         key=lambda x: (
-            x[0].endswith("iOS-" + sdk.replace(".", "-")),
             [int(n) for n in x[0].split("iOS-")[-1].split("-")],
             "Pro" in x[1] and "Max" not in x[1],
             x[1],
@@ -92,13 +89,19 @@ if mobile:
     if not choices:
         raise RuntimeError("No iPhone simulator runtime is installed.")
     runtime, model, udid = choices[0]
-    print("Booting", model, runtime, "with iPhone Simulator SDK", sdk, flush=True)
+    print("Booting", model, runtime, flush=True)
     subprocess.run(
         ["xcrun", "simctl", "bootstatus", udid, "-b"],
         check=True,
         timeout=600,
     )
-    caps.update({"safari:useSimulator": True, "safari:deviceUDID": udid})
+    from simulator import compare_in_mobile_safari
+
+    try:
+        compare_in_mobile_safari(udid, preview, out)
+    finally:
+        server.shutdown()
+    sys.exit(0)
 
 
 def wd(method, route, payload=None):
@@ -115,36 +118,27 @@ def wd(method, route, payload=None):
         raise RuntimeError(e.read().decode()[:1200]) from e
 
 
+subprocess.run(["sudo", "safaridriver", "--enable"], check=True)
+proc = start_driver()
 session = None
 try:
-    try:
-        for i in range(120):
-            if proc.poll() is not None:
-                print("Restarting SafariDriver after exit", proc.returncode, flush=True)
-                proc = start_driver()
-            try:
-                wd("GET", "/status")
-                break
-            except OSError:
-                time.sleep(1)
-        session = wd("POST", "/session", {"capabilities": {"alwaysMatch": caps}})
-    except (OSError, RuntimeError) as error:
-        if not mobile:
-            raise
-        print("SafariDriver unavailable:", str(error)[:350], flush=True)
-        from simulator import compare_in_mobile_safari
-
-        compare_in_mobile_safari(udid, preview, out)
-        sys.exit(0)
+    for _ in range(120):
+        if proc.poll() is not None:
+            proc = start_driver()
+        try:
+            wd("GET", "/status")
+            break
+        except OSError:
+            time.sleep(1)
+    session = wd("POST", "/session", {"capabilities": {"alwaysMatch": caps}})
     sid = "/session/" + session["sessionId"]
     print("Session:", session["capabilities"], flush=True)
     wd("POST", sid + "/timeouts", {"script": 75000, "pageLoad": 60000})
-    if not mobile:
-        print(
-            "Safari window:",
-            wd("POST", sid + "/window/rect", {"width": 1440, "height": 900}),
-            flush=True,
-        )
+    print(
+        "Safari window:",
+        wd("POST", sid + "/window/rect", {"width": 1440, "height": 900}),
+        flush=True,
+    )
 
     def js(s, *args):
         return wd("POST", sid + "/execute/sync", {"script": s, "args": list(args)})
