@@ -1,0 +1,27 @@
+name: Compare Safari photo framing
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [mac, iphone]
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Compare the approved preview and the public site in Safari
+        run: python3 -u qa-safari/compare.py ${{ matrix.browser }}
+      - name: Save results and visual samples
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: safari-${{ matrix.browser }}
+          path: safari-results/
+          retention-days: 3

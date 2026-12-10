@@ -23,3 +23,7 @@ edits.json
 
 # Private working notes - commercially sensitive, never published
 notes/
+
+# Local results from the Safari comparison
+/safari-results/
+/qa-safari/__pycache__/

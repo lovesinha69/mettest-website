@@ -10,10 +10,10 @@ India — operating since 1998.
 
 ## What this is
 
-A static, multi-page site. Twenty HTML pages, no framework, no bundler, no
-server. Styling, the logo, the JSON-LD and all interactivity are embedded
-directly in each page, so a page is a single self-contained file that works when
-opened from disk.
+A static site with twenty HTML pages. Cloudflare serves the files in
+`public/` directly. The HTML includes page-specific styles and structured
+data, and uses local stylesheets, scripts, fonts and media. Use the local
+server below to preview the same routes and assets as the public site.
 
 Fonts are self-hosted in `public/fonts/`, so the site makes **no third-party
 request** on load. The only external calls a visitor can trigger are the enquiry
@@ -27,7 +27,7 @@ ships is whatever is sitting in `public/`.
 ## Quick start
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/lovesinha69/mettest-website.git
 cd mettest-website
 npm install          # only needed for the tools in tools/
 npm run serve        # http://localhost:8000
@@ -57,7 +57,8 @@ extensionless links will not resolve.
 │       └── video/             # YouTube poster frames
 ├── tools/                     # generators, the copy round-trip, the audit
 ├── docs/                      # how everything works, and why
-├── .github/workflows/         # CI: runs the audit on every push
+├── qa-safari/                 # approved preview and native Safari comparison
+├── .github/workflows/         # site audit and Safari photo checks
 ├── wrangler.jsonc             # Cloudflare deploy config
 ├── package.json
 ├── README.md
@@ -91,6 +92,16 @@ competed with each other — see [docs/seo.md](docs/seo.md).
 | `npm run build:gbp` | Rebuild the Google Business Profile product cards |
 | `npm run copy:export` | Export all visitor-facing text to Word |
 | `npm run copy:apply` | Write reviewed edits back into the HTML |
+
+### Check photos after deployment
+
+In GitHub, open **Actions → Compare Safari photo framing → Run workflow** and
+select `main`. The check opens the approved preview and the deployed site in
+Mac Safari and in Mobile Safari on an Apple iPhone Simulator. Each job saves its
+measurements and sample screenshots in the run's artifacts for three days.
+The comparison covers the workshop photos, leadership portraits, gallery,
+industry detail views, service video posters and homepage hero. The regular
+site audit also runs on every push.
 
 ## Generated assets
 
