@@ -2,3 +2,29 @@
 .nav-links a[aria-current]{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .footer a[aria-current="page"]{text-decoration-line:underline!important;text-decoration-thickness:1px;text-underline-offset:4px}
 
+/* Keep native page loads and browser history on the site's dark canvas. */
+:root { color-scheme: dark; background-color: #0d0e0f; }
+.footer-copy, .legal .updated, .modal-privacy { color: var(--muted); }
+.btn-primary { background: #bc3c15; color: #fff; }
+.btn-primary:hover { background: #a83613; }
+.modal-box { overscroll-behavior: contain; }
+.modal-box .sec-eyebrow-text { color:var(--accent2); }
+.modal-box a[href] { text-decoration:underline!important; text-underline-offset:.15em; }
+.nav-toggle:focus-visible, .nav-links a:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: -3px;
+}
+@media (max-width:860px) {
+  .nav-toggle { min-width:44px; min-height:44px; }
+  .nav-links.open {
+    max-height:calc(100vh - 72px);
+    max-height:calc(100dvh - 72px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  .nav-links a { flex-shrink:0; }
+}
+@media (max-width:420px) {
+  .crumbs + .sec-header .sec-title { font-size:clamp(1.85rem, 9vw, 2.75rem); overflow-wrap:anywhere; }
+}
+

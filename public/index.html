@@ -25,6 +25,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0D0E0F">
+<link rel="preload" href="fonts/bebasneue-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -46,6 +47,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 .nav-links a.active{color:var(--accent)}
 .nav-links a:hover{color:var(--fg)}
 .hero{min-height:600px;display:flex;flex-direction:column;justify-content:center;padding:6rem 2.5rem 4rem;position:relative;overflow:hidden;contain:paint}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:120%;background:center/cover no-repeat url('img/hero-still.webp');pointer-events:none}
 .hero-video{position:absolute;top:0;left:0;width:100%;height:120%;object-fit:cover;z-index:0;will-change:transform;opacity:0;transition:opacity .6s ease;pointer-events:none}.hero-video.is-playing{opacity:1}
 .hero-video-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,15,0.75) 0%,rgba(13,14,15,0.55) 40%,rgba(13,14,15,0.92) 100%);z-index:1}
 .hero-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:20vw;color:rgba(232,74,28,0.04);white-space:nowrap;pointer-events:none;letter-spacing:0.05em;line-height:1;user-select:none}
@@ -434,7 +436,8 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 }
 </script>
 <noscript><style>.marquee-track,.about-photo-strip.is-carousel .about-photo-track{animation:none!important;transform:none!important}.marquee-wrap>div[style],.about-photo-strip.is-carousel{overflow-x:auto!important}.marquee-group[aria-hidden],.about-photo-clones{display:none!important}.cycle-fade{opacity:1!important}</style></noscript>
-<link rel="stylesheet" href="navigation.css"></head>
+<link rel="stylesheet" href="navigation.css">
+<noscript><link rel="stylesheet" href="no-script.css"></noscript></head>
 <body>
 <nav class="nav">
   <a class="nav-brand" href="/" style="text-decoration:none">
@@ -458,7 +461,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
     <h1>Where Steel<br>Meets<br><span class="accent-line">Precision.</span></h1>
     <p class="hero-sub">Hardening &amp; Tempering, Induction Hardening, Material Testing, and Custom Inductor Manufacturing; certified, repeatable, built for industries that cannot afford failure.</p>
     <div class="hero-actions">
-      <button type="button" class="btn-primary" onclick="openContactModal()" style="cursor:pointer">Contact Us</button>
+      <button type="button" class="btn-primary" onclick="openContactModal(this)" style="cursor:pointer">Contact Us</button><noscript><a class="btn-primary enquiry-fallback" href="contact#contactModal">Contact Us</a></noscript>
       <a class="btn-ghost" href="services">Explore Services</a>
     </div>
     <div class="hero-certs">
@@ -566,7 +569,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       <h2 class="modal-title">Tell us about<br>your requirement.</h2>
       <p class="modal-sub">Share a few details and a metallurgist will get back to you within one business day.</p>
 
-      <form id="contactForm" onsubmit="submitContactForm(event)">
+      <form id="contactForm" method="post" action="https://formspree.io/f/xvzewobg" onsubmit="submitContactForm(event)">
         <!-- Spam honeypot: hidden from people, tempting to bots. Formspree
              silently discards any submission that fills this in. -->
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -614,7 +617,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
         </div>
         <label style="display:flex;gap:8px;align-items:flex-start;margin-top:0.75rem;font-size:11px;color:var(--muted);line-height:1.5;cursor:pointer"><input type="checkbox" id="cf-consent" name="consent" value="yes" required style="margin-top:2px;flex-shrink:0;accent-color:var(--accent)"><span>I agree that Met-Test Laboratories may use these details to respond to my enquiry, as described in the <a href="privacy" target="_blank" rel="noopener" style="color:var(--accent2);text-decoration:none">Privacy Policy</a>.</span></label>
         <button type="submit" id="cf-submit" class="btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:12px;margin-top:0.5rem">Submit Enquiry</button>
-        <p class="modal-error" id="cf-error" style="display:none">
+        <p class="modal-error" id="cf-error" role="alert" style="display:none">
           <span id="cf-error-text"></span>
           You can also reach us directly on
           <a href="tel:+919825321695">+91 98253 21695</a> or
@@ -629,7 +632,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       <div class="modal-success-icon">
         <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
       </div>
-      <h2 class="modal-title">Enquiry received.</h2>
+      <h2 class="modal-title" tabindex="-1">Enquiry received.</h2>
       <p class="modal-sub">Thank you; a member of our team will contact you within one business day.</p>
       <button class="btn-outline" style="width:100%;justify-content:center;padding:14px;font-size:12px" onclick="closeContactModal()">Close</button>
     </div>
@@ -637,168 +640,61 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 </div>
 
 <script>
-// Ensure the hero video actually starts — some browsers ignore the
-// autoplay attribute on data-URI sources unless play() is called explicitly.
+// Keep the original hero footage and desktop parallax. A still from the clip
+// remains visible while playback is unavailable or reduced motion is enabled.
 const heroVideo = document.getElementById('heroVideo');
-if (heroVideo) {
-  heroVideo.muted = true;
-  const reveal = () => heroVideo.classList.add('is-playing');
-  const tryPlay = () => { const pr = heroVideo.play(); if (pr && pr.then) pr.then(reveal).catch(()=>{}); };
-  // Only reveal once genuinely playing, so iOS never shows a tap-to-play
-  // button over a stalled frame (e.g. in Low Power Mode).
-  heroVideo.addEventListener('playing', reveal);
-  if (!heroVideo.paused) reveal();
-  // Respect the OS "Reduce Motion" setting: show a still frame rather than
-  // looping video, but keep the hero looking intentional (not blank).
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    heroVideo.removeAttribute('autoplay');
-    heroVideo.addEventListener('loadeddata', reveal, { once: true });
-    if (heroVideo.readyState >= 2) reveal();
+const hero = heroVideo.closest('.hero');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const desktopPointer = matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)');
+let heroVisible = true;
+let heroFrame = 0;
+let maxOffset = 0;
+
+function syncHeroPlayback() {
+  if (!heroVisible || document.hidden || reducedMotion.matches) {
     heroVideo.pause();
-  } else {
-  tryPlay();
-  document.addEventListener('visibilitychange', tryPlay);
-  window.addEventListener('pageshow', tryPlay);
-  setTimeout(tryPlay, 500);
-  // A user gesture can start playback even when autoplay was blocked by the OS.
-  const onGesture = () => tryPlay();
-  window.addEventListener('touchstart', onGesture, { once: true, passive: true });
-  window.addEventListener('scroll', onGesture, { once: true, passive: true });
+    if (reducedMotion.matches) heroVideo.classList.remove('is-playing');
+    return;
   }
-
-  // Parallax: video scrolls slightly slower than the page for a depth effect.
-  //
-  // Desktop only. Touch devices scroll on the compositor thread and hand scroll
-  // events to JS late and in batches, so a main-thread transform lags the page
-  // and the video judders. Phones get a static hero instead, which is smooth.
-  const mq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 861px)');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function startParallax(){
-    const heroEl = heroVideo.closest('.hero');
-    // Cache the height. Measuring inside the scroll callback forced a layout
-    // recalculation on every frame.
-    let maxOffset = heroEl.offsetHeight * 0.2;  // the video's 20% of slack
-    let lastOffset = -1;
-    let ticking = false;
-
-    const apply = () => {
-      const offset = Math.min(window.scrollY * 0.35, maxOffset);
-      if (offset !== lastOffset) {
-        heroVideo.style.transform = `translateY(${offset}px)`;
-        lastOffset = offset;
-      }
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (!ticking) { requestAnimationFrame(apply); ticking = true; }
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => {
-      maxOffset = heroEl.offsetHeight * 0.2;
-      lastOffset = -1;
-      apply();
-    }, { passive: true });
-    apply();
-  }
-
-  if (mq.matches && !reduced.matches) startParallax();
+  if (heroVideo.paused) heroVideo.play().catch(() => {});
+}
+function drawHeroOffset() {
+  heroFrame = 0;
+  if (desktopPointer.matches && !reducedMotion.matches)
+    heroVideo.style.transform = 'translateY(' + Math.min(Math.max(scrollY, 0) * .35, maxOffset) + 'px)';
   else heroVideo.style.transform = '';
 }
-
-// Contact modal
-function openContactModal(){
-  const modal = document.getElementById('contactModal');
-  modal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  document.getElementById('modalFormView').style.display = 'block';
-  document.getElementById('modalSuccessView').style.display = 'none';
+function onHeroScroll() {
+  if (heroVisible && desktopPointer.matches && !reducedMotion.matches && !heroFrame)
+    heroFrame = requestAnimationFrame(drawHeroOffset);
 }
-function closeContactModal(){
-  const modal = document.getElementById('contactModal');
-  modal.classList.remove('open');
-  document.body.style.overflow = '';
+function resetHeroOffset() {
+  maxOffset = hero.offsetHeight * .2;
+  drawHeroOffset();
 }
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeContactModal();
+heroVideo.muted = true;
+heroVideo.addEventListener('playing', () => {
+  if (!reducedMotion.matches) heroVideo.classList.add('is-playing');
 });
-// ---------------------------------------------------------------------------
-// Contact form delivery (Formspree)
-//
-// Enquiries are posted to Formspree, which forwards them to the inbox the form
-// is configured with (mettestlab@yahoo.com). To point this at a form, create
-// one at https://formspree.io and paste its endpoint below. The endpoint is a
-// public URL — it is meant to live in client-side code and is not a secret.
-// ---------------------------------------------------------------------------
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xvzewobg';
-
-function formspreeConfigured(){
-  return !/YOUR_FORM_ID/.test(FORMSPREE_ENDPOINT);
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    syncHeroPlayback();
+    if (heroVisible) onHeroScroll();
+  }).observe(hero);
 }
+document.addEventListener('visibilitychange', syncHeroPlayback);
+window.addEventListener('pageshow', syncHeroPlayback);
+window.addEventListener('touchstart', syncHeroPlayback, {once:true, passive:true});
+window.addEventListener('scroll', syncHeroPlayback, {once:true, passive:true});
+window.addEventListener('scroll', onHeroScroll, {passive:true});
+window.addEventListener('resize', resetHeroOffset, {passive:true});
+desktopPointer.addEventListener('change', resetHeroOffset);
+reducedMotion.addEventListener('change', () => { resetHeroOffset(); syncHeroPlayback(); });
+resetHeroOffset();
+syncHeroPlayback();
 
-function showFormError(msg){
-  const box = document.getElementById('cf-error');
-  document.getElementById('cf-error-text').textContent = msg + ' ';
-  box.style.display = 'block';
-}
-
-async function submitContactForm(e){
-  e.preventDefault();
-  const form = e.target;
-  const btn = document.getElementById('cf-submit');
-  const errorBox = document.getElementById('cf-error');
-
-  errorBox.style.display = 'none';
-
-  const consent = document.getElementById('cf-consent');
-  if (consent && !consent.checked){
-    showFormError('Please tick the consent box so we can respond to your enquiry.');
-    return;
-  }
-
-  // Never show a success screen we can't back up — if no endpoint is set the
-  // enquiry would silently vanish, so say so and offer phone/email instead.
-  if (!formspreeConfigured()){
-    showFormError('The enquiry form is not connected yet, so this message was not sent.');
-    return;
-  }
-
-  const originalLabel = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = 'Sending…';
-
-  try {
-    const res = await fetch(FORMSPREE_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    });
-
-    if (res.ok){
-      document.getElementById('modalFormView').style.display = 'none';
-      document.getElementById('modalSuccessView').style.display = 'block';
-      form.reset();
-      return;
-    }
-
-    // Formspree returns field-level detail on validation failures.
-    let detail = '';
-    try {
-      const body = await res.json();
-      if (Array.isArray(body.errors) && body.errors.length){
-        detail = ' ' + body.errors.map(x => x.message).join(' ');
-      }
-    } catch (_) { /* non-JSON error body — fall through to generic message */ }
-
-    showFormError('Sorry, your enquiry could not be sent.' + detail);
-  } catch (err){
-    showFormError('Sorry, your enquiry could not be sent — please check your connection and try again.');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = originalLabel;
-  }
-}// Service detail + About story video play buttons.
+// Service detail + About story video play buttons.
 // A block plays from one of two sources: a self-hosted file in <source src>,
 // or a Cloudflare Stream video named by data-stream-uid on the block itself.
 // Neither is fetched until Play is pressed. With neither present the slot has
@@ -864,6 +760,8 @@ document.querySelectorAll('.svc-detail-media, .about-story-media').forEach(media
 </script>
 
 <script>function toggleNav(){var l=document.getElementById('navLinks'),b=document.querySelector('.nav-toggle');if(!l)return;var o=l.classList.toggle('open');if(b)b.setAttribute('aria-expanded',o?'true':'false');}</script>
+<script src="navigation.js" defer></script>
+<script src="enquiry.js" defer></script>
 <script>
 // Independent user pause state survives gallery/lightbox observer updates.
 document.querySelectorAll('[data-motion-target]').forEach(button => {

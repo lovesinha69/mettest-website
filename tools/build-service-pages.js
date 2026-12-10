@@ -70,6 +70,7 @@ function head(s) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0D0E0F">
+<link rel="preload" href="fonts/bebasneue-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 ${schema(s)}
 `;
@@ -139,7 +140,7 @@ ${s.capacity.map(([k, v]) => `          <dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).j
       <div class="svc-page-card">
         <div class="svc-page-card-title">Send us the drawing</div>
         <p class="svc-page-card-p">Give us the material, the section and the result your specification calls for, and we will confirm before you ship.</p>
-        <button type="button" class="btn-primary" onclick="openContactModal()" style="width:100%;justify-content:center;margin-top:0.75rem">Enquire</button>
+        <button type="button" class="btn-primary" onclick="openContactModal(this)" style="width:100%;justify-content:center;margin-top:0.75rem">Enquire</button><noscript><a class="btn-primary enquiry-fallback" href="contact#contactModal">Enquire</a></noscript>
         <p class="svc-page-card-p" style="margin-top:0.875rem">${esc(cfg.phone)}<br><a href="mailto:${cfg.email}" style="color:var(--accent2);text-decoration:none">${cfg.email}</a></p>
       </div>
     </aside>

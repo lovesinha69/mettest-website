@@ -1,0 +1,11 @@
+@media (max-width:860px) {
+  nav.nav { position:static; flex-wrap:wrap; height:auto; padding-block:.65rem; }
+  .nav-toggle { display:none; }
+  #navLinks { position:static; display:flex; flex-flow:row wrap; width:100%; margin-top:.45rem; }
+  #navLinks a { padding:.6rem; border:0; }
+}
+.btn-primary[onclick*="openContactModal"] { display:none; }
+.enquiry-fallback { display:inline-flex; }
+#contactModal.inline-enquiry { display:block; position:static; padding:1rem; background:var(--bg); }
+#contactModal.inline-enquiry .modal-box { max-height:none; margin:auto; }
+#contactModal.inline-enquiry .modal-close { display:none; }

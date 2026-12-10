@@ -117,22 +117,16 @@ Details and the traps in each: [docs/media.md](docs/media.md).
 
 ## Enquiry form
 
-The enquiry modal appears on **16 pages** and posts to Formspree, which forwards
-to `mettestlab@yahoo.com`. Each page defines the endpoint near the bottom of its
-inline script:
+The enquiry form appears on **16 pages**. Its HTML `action` points to
+`https://formspree.io/f/xvzewobg`, which forwards enquiries to
+`mettestlab@yahoo.com`. To change providers or endpoints, update the form
+action on all 16 pages and redeploy.
 
-```js
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xvzewobg';
-```
-
-To repoint it, replace that URL in **all 16** files and redeploy. The endpoint is
-a public URL by design, not a secret.
-
-The success screen only appears on a real HTTP 200. Any failure shows the phone
-number and email as a fallback, so an enquiry is never silently lost. If the
-endpoint is ever reset to a placeholder containing `YOUR_FORM_ID`, the form
-refuses to claim success at all. A hidden `_gotcha` honeypot filters spam; the
-free plan covers 50 submissions a month.
+`public/enquiry.js` displays confirmation after Formspree accepts a request.
+An error or a 30-second timeout preserves the entered details and displays
+contact alternatives. On the Contact page, visitors who disable JavaScript
+can submit the same form directly. Both paths include the consent field and
+the hidden `_gotcha` spam filter.
 
 ## Documentation
 

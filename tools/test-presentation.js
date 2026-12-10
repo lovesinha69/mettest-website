@@ -29,7 +29,14 @@ for (const name of fs.readdirSync(dir).filter(x => x.endsWith('.html'))) {
     assert.equal($($(el).attr('data-motion-target')).length, 1, name + ': pause target');
     assert.equal($(el).attr('aria-pressed'), 'false');
   });
-  if ($('#contactModal').length) assert(html.includes('This form does not accept attachments.'), name + ': drawing instructions');
+  assert.equal($('script[src="navigation.js"]').length, 1, name + ': shared navigation');
+  if ($('#contactModal').length) {
+    assert(html.includes('This form does not accept attachments.'), name + ': drawing instructions');
+    assert.equal($('script[src="enquiry.js"]').length, 1, name + ': enquiry controls');
+    assert.equal($('#contactForm').attr('method'), 'post', name + ': native form submission');
+    assert.equal($('#contactForm').attr('action'), 'https://formspree.io/f/xvzewobg', name + ': enquiry destination');
+    assert.equal($('#cf-error').attr('role'), 'alert', name + ': announce errors');
+  }
 }
 assert.equal(videos, 21, 'All eleven videos plus ten service-page embeds remain');
 console.log('Presentation checks passed: 20 pages, 21 video placements, inline JavaScript and JSON-LD.');

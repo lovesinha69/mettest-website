@@ -24,6 +24,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0D0E0F">
+<link rel="preload" href="fonts/bebasneue-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -325,6 +326,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 </style>
 <noscript><style>.marquee-track,.about-photo-strip.is-carousel .about-photo-track{animation:none!important;transform:none!important}.marquee-wrap>div[style],.about-photo-strip.is-carousel{overflow-x:auto!important}.marquee-group[aria-hidden],.about-photo-clones{display:none!important}.cycle-fade{opacity:1!important}</style></noscript>
 <link rel="stylesheet" href="navigation.css">
+<noscript><link rel="stylesheet" href="no-script.css"></noscript>
 <link rel="stylesheet" href="interior.css"></head>
 <body>
 <nav class="nav">
@@ -396,5 +398,6 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
   </div>
 </div></footer>
 <script>function toggleNav(){var l=document.getElementById('navLinks'),b=document.querySelector('.nav-toggle');if(!l)return;var o=l.classList.toggle('open');if(b)b.setAttribute('aria-expanded',o?'true':'false');}</script>
+<script src="navigation.js" defer></script>
 </body>
 </html>
