@@ -1,5 +1,5 @@
 """Exercise Safari.app and MobileSafari with Apple's native WebDriver."""
-import base64, concurrent.futures, functools, hashlib, json, os, shutil, subprocess, sys, tempfile, threading, time
+import base64, functools, hashlib, io, json, subprocess, sys, tarfile, tempfile, threading, time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.error import HTTPError
@@ -8,8 +8,11 @@ from urllib.request import Request,urlopen
 mobile=sys.argv[1]=='iphone'
 root=Path.cwd()
 out=root/'safari-results';out.mkdir(exist_ok=True)
-preview=Path(tempfile.mkdtemp())/'approved'
-shutil.copytree(root/'public',preview)
+temp=Path(tempfile.mkdtemp())
+baseline='d150c0525e69e12aa8c856c4e1f18024cf5fde01'
+with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(['git','archive',baseline,'public']))) as archive:
+    archive.extractall(temp,filter='data')
+preview=temp/'public'
 for a,b in [('about.css','about-review.css'),('about.js','about-review.js'),('services.css','services-review.css')]:
     (preview/a).rename(preview/b)
 subprocess.run(['patch','-s','-p1','-i',str(root/'qa-safari/preview.patch')],check=True,cwd=preview)
@@ -25,17 +28,19 @@ print('macOS:',cmd('sw_vers','-productVersion'),flush=True)
 print(cmd('safaridriver','--version'),flush=True)
 subprocess.run(['sudo','safaridriver','--enable'],check=True)
 caps={'browserName':'Safari','pageLoadStrategy':'normal','platformName':'iOS' if mobile else 'macOS'}
+def start_driver():
+    log=open(out/'driver.log','a')
+    return subprocess.Popen(['safaridriver','-p','4444'],stdout=log,stderr=subprocess.STDOUT)
+proc=start_driver()
 if mobile:
     devices=json.loads(cmd('xcrun','simctl','list','-j','devices','available'))['devices']
     choices=sorted([(runtime,d['name'],d['udid']) for runtime,rows in devices.items() if 'iOS' in runtime for d in rows if d['name'].startswith('iPhone') and d.get('isAvailable',True)],
-                   key=lambda x:([int(n) for n in x[0].split('iOS-')[-1].split('-')],x[1]),reverse=True)
+                   key=lambda x:([int(n) for n in x[0].split('iOS-')[-1].split('-')], 'Pro' in x[1] and 'Max' not in x[1],x[1]),reverse=True)
     if not choices:raise RuntimeError('No iPhone simulator runtime is installed.')
     runtime,model,udid=choices[0]
     print('Booting',model,runtime,flush=True)
     subprocess.run(['xcrun','simctl','bootstatus',udid,'-b'],check=True,stdout=subprocess.DEVNULL)
-    subprocess.run(['open','-a','Simulator','--args','-CurrentDeviceUDID',udid],check=True)
     caps.update({'safari:useSimulator':True,'safari:deviceUDID':udid})
-proc=subprocess.Popen(['safaridriver','-p','4444'],stdout=open(out/'driver.log','w'),stderr=subprocess.STDOUT)
 def wd(method,route,payload=None):
     req=Request('http://127.0.0.1:4444'+route,method=method,
                 data=None if payload is None else json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
@@ -44,10 +49,20 @@ def wd(method,route,payload=None):
     except HTTPError as e:raise RuntimeError(e.read().decode()[:1200]) from e
 session=None
 try:
-    for _ in range(35):
-        try:wd('GET','/status');break
-        except OSError:time.sleep(.5)
-    session=wd('POST','/session',{'capabilities':{'alwaysMatch':caps}})
+    try:
+        for i in range(120):
+            if proc.poll() is not None:
+                print('Restarting SafariDriver after exit',proc.returncode,flush=True)
+                proc=start_driver()
+            try:wd('GET','/status');break
+            except OSError:time.sleep(1)
+        session=wd('POST','/session',{'capabilities':{'alwaysMatch':caps}})
+    except (OSError,RuntimeError) as error:
+        if not mobile:raise
+        print('SafariDriver unavailable:',str(error)[:350],flush=True)
+        from simulator import compare_in_mobile_safari
+        compare_in_mobile_safari(udid,preview,out)
+        sys.exit(0)
     sid='/session/'+session['sessionId'];print('Session:',session['capabilities'],flush=True)
     wd('POST',sid+'/timeouts',{'script':75000,'pageLoad':60000})
     if not mobile: print('Safari window:',wd('POST',sid+'/window/rect',{'width':1440,'height':900}),flush=True)
@@ -80,6 +95,7 @@ try:
     print('SUMMARY',len(results),'pages',sum(len(a['approved']['views']) for a in results.values()),'states;',len(warnings),'geometry/source differences',flush=True)
     (out/'differences.json').write_text(json.dumps(warnings,indent=1))
     print('DIFFERENCES',json.dumps(warnings)[:4000],flush=True)
+    if warnings:raise RuntimeError('Safari photo framing differs; inspect differences.json')
 finally:
     if session:wd('DELETE','/session/'+session['sessionId'])
     proc.terminate();server.shutdown()

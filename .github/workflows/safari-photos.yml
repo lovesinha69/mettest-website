@@ -1,5 +1,6 @@
 name: Compare Safari photo framing
 on:
+  workflow_dispatch:
   push:
     branches: [review/safari-photo-check-20261210]
 permissions:
@@ -16,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Compare the approved preview and the public site in Safari
         run: python3 -u qa-safari/compare.py ${{ matrix.browser }}
       - name: Save results and visual samples
