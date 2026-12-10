@@ -43,5 +43,21 @@ const done=arguments[arguments.length-1];
       openLightbox(i);await measure('enlarged-'+i,document.querySelector('#lightboxImg'));closeLightbox();
     }
   }
-  return {views,window:[innerWidth,innerHeight,devicePixelRatio],ua:navigator.userAgent};
+  const result={views,window:[innerWidth,innerHeight,devicePixelRatio],ua:navigator.userAgent};
+  // Timing is diagnostic. Hosted machines can slow down under load.
+  if(video){
+    const originalY=scrollY;
+    const gaps=[];
+    let previous;
+    for(let i=0;i<60;i++){
+      const now=await nextFrame();
+      if(previous!==undefined)gaps.push(now-previous);
+      previous=now;
+      scrollTo({top:i*8,behavior:'instant'});
+    }
+    scrollTo({top:originalY,behavior:'instant'});
+    gaps.sort((a,b)=>a-b);
+    result.heroScrollMs={median:gaps[Math.floor(gaps.length/2)],p95:gaps[Math.floor(gaps.length*.95)]};
+  }
+  return result;
 })().then(done,e=>done({error:String(e)}));

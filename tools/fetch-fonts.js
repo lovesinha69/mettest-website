@@ -11,6 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
+const { createHash } = require('node:crypto');
 
 const CSS_URL = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
@@ -53,10 +54,16 @@ const slug = (fam, weight) => fam.toLowerCase().replace(/[^a-z0-9]+/g, '') + '-'
   if (!kept.length) throw new Error('no latin @font-face blocks found');
 
   const cssOut = [];
+  const filesByContent = new Map();
   for (const f of kept) {
-    const file = slug(f.fam, f.weight);
     const buf = await get(f.url, true);
-    fs.writeFileSync(path.join(outDir, file), buf);
+    const digest = createHash('sha256').update(buf).digest('hex');
+    let file = filesByContent.get(digest);
+    if (!file) {
+      file = slug(f.fam, f.weight);
+      filesByContent.set(digest, file);
+      fs.writeFileSync(path.join(outDir, file), buf);
+    }
     cssOut.push(
       `@font-face{font-family:'${f.fam}';font-style:normal;font-weight:${f.weight};font-display:swap;` +
       `src:url("${file}") format("woff2");` +
