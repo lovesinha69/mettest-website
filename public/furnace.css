@@ -45,7 +45,7 @@
 .furnace .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .furnace :is(button,input,a,summary,[tabindex]):focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
 .workflow,.data-section{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);align-items:start;gap:clamp(2rem,5vw,5rem)}
-.workflow-lead figure{margin:1.25rem 0}.workflow-lead img{width:100%;aspect-ratio:1.9;object-fit:cover;display:block}
+.workflow-lead figure{margin:1.25rem 0}.workflow-lead img{width:100%;height:auto;aspect-ratio:1.9;object-fit:cover;display:block}
 .workflow ol{list-style:none;padding:0}.workflow li{position:relative;margin-left:.3rem;border-left:1px solid var(--line);padding:0 0 1.5rem 1.5rem}
 .workflow li::before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#777c79;top:5px;left:-4px}
 .workflow li.is-current::before{background:var(--accent)}
