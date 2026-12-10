@@ -333,7 +333,9 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 }
 </style>
 <noscript><style>.marquee-track,.about-photo-strip.is-carousel .about-photo-track{animation:none!important;transform:none!important}.marquee-wrap>div[style],.about-photo-strip.is-carousel{overflow-x:auto!important}.marquee-group[aria-hidden],.about-photo-clones{display:none!important}.cycle-fade{opacity:1!important}</style></noscript>
-</head>
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="interior.css">
+<link rel="stylesheet" href="industry-explorer.css"></head>
 <body>
 <nav class="nav">
   <a class="nav-brand" href="/" style="text-decoration:none">
@@ -345,98 +347,69 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
     </div>
     <div><div class="nav-wordmark">Met-Test Laboratories</div><div class="nav-sub">All Types of Material Heat Treatment</div></div>
   </a>
-  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services">Services</a><a href="process">Process</a><a href="industries" class="active">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
-</nav>
-<div><div class="sec-alt" id="industries"><div class="sec-alt-inner" style="padding-top:7rem;padding-bottom:5rem">
-  <div class="sec-header">
-    <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">Industries</span></div>
-    <h1 class="sec-title">Built for the industries<br>that build the world.</h1>
-    <div class="sec-body">We process components that power vehicles, rolling stock, power stations, and heavy machinery. Where failure is not an option.</div>
-  </div>
-  <div class="ind-grid">
-
-    <div class="ind-card ind-card-large">
-      <picture class="ind-photo">
-        <source type="image/webp" srcset="img/automotive-640.webp 640w, img/automotive-1280.webp 1280w, img/automotive-1920.webp 1920w" sizes="(max-width:860px) calc(100vw - 80px), 796px">
-        <img src="img/automotive-1280.jpg" srcset="img/automotive-640.jpg 640w, img/automotive-1280.jpg 1280w, img/automotive-1920.jpg 1920w" sizes="(max-width:860px) calc(100vw - 80px), 796px" width="1280" height="853" alt="Cutaway of an automatic transmission showing gear sets and clutch packs" loading="eager" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="ind-overlay"></div>
-      <div class="ind-content">
-        <div class="ind-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a2 2 0 1 0 0-.01M17 17a2 2 0 1 0 0-.01M5 17H3v-6l2-5h9l4 5h1a2 2 0 0 1 2 2v4h-2M9 17h6"/></svg></div>
-        <h2 class="ind-title">Automotive</h2>
-        <div class="ind-body">Gears, shafts, axles, and engine components hardened to OEM specifications. IATF 16949 ready.</div>
-      </div>
-    </div>
-
-    <div class="ind-card">
-      <picture class="ind-photo">
-        <source type="image/webp" srcset="img/railway-640.webp 640w, img/railway-1280.webp 1280w, img/railway-1920.webp 1920w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 46px), 392px">
-        <img src="img/railway-1280.jpg" srcset="img/railway-640.jpg 640w, img/railway-1280.jpg 1280w, img/railway-1920.jpg 1920w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 46px), 392px" width="1280" height="853" alt="Railway wagon bogie with wheelsets, coil springs and brake rigging" loading="lazy" decoding="async">
-      </picture>
-      <div class="ind-overlay"></div>
-      <div class="ind-content">
-        <div class="ind-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 10h16M10 6h4M8 13.5h.01M16 13.5h.01M9 17l-3 4M15 17l3 4M8 21h8"/></svg></div>
-        <h2 class="ind-title">Railway</h2>
-        <div class="ind-body">Axles, wheelsets, bogie castings, and coupling components for rolling stock.</div>
-      </div>
-    </div>
-
-    <div class="ind-card">
-      <picture class="ind-photo">
-        <source type="image/webp" srcset="img/oil-gas-640.webp 640w, img/oil-gas-1280.webp 1280w, img/oil-gas-1920.webp 1920w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 46px), 392px">
-        <img src="img/oil-gas-1280.jpg" srcset="img/oil-gas-640.jpg 640w, img/oil-gas-1280.jpg 1280w, img/oil-gas-1920.jpg 1920w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 46px), 392px" width="1280" height="960" alt="Yellow gas process piping and hand-wheel valves at an industrial plant" loading="lazy" decoding="async">
-      </picture>
-      <div class="ind-overlay"></div>
-      <div class="ind-content">
-        <div class="ind-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v16M4 21h11M14 8h3a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3M8 8h4"/></svg></div>
-        <h2 class="ind-title">Oil & Gas</h2>
-        <div class="ind-body">Wear-resistant tooling and pressure vessel materials to ASME standards.</div>
-      </div>
-    </div>
-
-    <div class="ind-card">
-      <picture class="ind-photo">
-        <source type="image/webp" srcset="img/power-energy-640.webp 640w, img/power-energy-1280.webp 1280w, img/power-energy-1920.webp 1920w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 46px), 392px">
-        <img src="img/power-energy-1280.jpg" srcset="img/power-energy-640.jpg 640w, img/power-energy-1280.jpg 1280w, img/power-energy-1920.jpg 1920w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 46px), 392px" width="1280" height="853" alt="Large generator rotor shaft with fan blades resting on workshop stands" loading="lazy" decoding="async">
-      </picture>
-      <div class="ind-overlay"></div>
-      <div class="ind-content">
-        <div class="ind-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v7h6l-8 11v-7H5l8-11z"/></svg></div>
-        <h2 class="ind-title">Power & Energy</h2>
-        <div class="ind-body">Turbine blades, generator shafts, and transmission components.</div>
-      </div>
-    </div>
-
-    <div class="ind-card">
-      <picture class="ind-photo">
-        <source type="image/webp" srcset="img/sprocket-640.webp 640w, img/sprocket-1280.webp 1280w, img/sprocket-1920.webp 1920w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 46px), 392px">
-        <img src="img/sprocket-1280.jpg" srcset="img/sprocket-640.jpg 640w, img/sprocket-1280.jpg 1280w, img/sprocket-1920.jpg 1920w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 46px), 392px" width="1280" height="1920" alt="Meshed steel gears and sprockets inside an open gearbox housing" loading="lazy" decoding="async">
-      </picture>
-      <div class="ind-overlay"></div>
-      <div class="ind-content">
-        <div class="ind-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-        <h2 class="ind-title">Chain Drives &amp; Conveyors</h2>
-        <div class="ind-body">Induction hardened sprocket teeth, chain wheels, and drive components for material handling.</div>
-      </div>
-    </div>
-
-    <div class="ind-card">
-      <picture class="ind-photo">
-        <source type="image/webp" srcset="img/general-engineering-640.webp 640w, img/general-engineering-1280.webp 1280w, img/general-engineering-1920.webp 1920w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 46px), 392px">
-        <img src="img/general-engineering-1280.jpg" srcset="img/general-engineering-640.jpg 640w, img/general-engineering-1280.jpg 1280w, img/general-engineering-1920.jpg 1920w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 46px), 392px" width="1280" height="853" alt="Bundles of bright steel round bar stacked in a warehouse" loading="lazy" decoding="async">
-      </picture>
-      <div class="ind-overlay"></div>
-      <div class="ind-content">
-        <div class="ind-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V10l5 3V10l5 3V7l6 3v11M8 5V3M8 5l-2 1M8 5l2 1"/></svg></div>
-        <h2 class="ind-title">General Engineering</h2>
-        <div class="ind-body">Dies, moulds, tooling, and heavy fabrications.</div>
-      </div>
-    </div>
-
-  </div>
-</div></div>
-
-</div><footer class="footer"><div class="footer-inner">
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services">Services</a><a href="process">Process</a><a href="industries" class="active" aria-current="page">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
+</nav><main id="industries" class="sectors">
+      <header class="sectors-intro">
+    <div class="sec-eyebrow"><span class="sec-eyebrow-text">Industries</span></div>
+    <h1 class="sec-title">Built for the industries<br>that build the world.</h1></header>
+      <div class="sector-explorer"><div class="sector-picker" hidden></div><div class="sector-panels"><article class="sector" id="automotive" aria-labelledby="heading-automotive">
+          <div class="viewport"><picture>
+        <source type="image/webp" srcset="img/automotive-640.webp 640w, img/automotive-1280.webp 1280w, img/automotive-1920.webp 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px">
+        <img src="img/automotive-1280.jpg" srcset="img/automotive-640.jpg 640w, img/automotive-1280.jpg 1280w, img/automotive-1920.jpg 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px" width="1280" height="853" alt="Cutaway of an automatic transmission showing gear sets and clutch packs" loading="eager" fetchpriority="high" decoding="async">
+      </picture></div>
+          <div class="sector-copy"><h2 id="heading-automotive">Automotive</h2><p>Gears, shafts, axles, and engine components hardened to OEM specifications. IATF 16949 ready.</p></div>
+          <div class="detail-controls" role="group" aria-label="Photograph views for Automotive" hidden>
+            <button type="button" aria-pressed="true">Overview</button><button type="button" data-x="0.39" data-y="0.69" data-zoom="1.85" aria-pressed="false">Transmission housing</button><button type="button" data-x="0.77" data-y="0.39" data-zoom="1.85" aria-pressed="false">Clutch packs</button>
+          </div>
+        </article><article class="sector" id="railway" aria-labelledby="heading-railway">
+          <div class="viewport"><picture>
+        <source type="image/webp" srcset="img/railway-640.webp 640w, img/railway-1280.webp 1280w, img/railway-1920.webp 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px">
+        <img src="img/railway-1280.jpg" srcset="img/railway-640.jpg 640w, img/railway-1280.jpg 1280w, img/railway-1920.jpg 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px" width="1280" height="853" alt="Railway wagon bogie with wheelsets, coil springs and brake rigging" loading="lazy" decoding="async">
+      </picture></div>
+          <div class="sector-copy"><h2 id="heading-railway">Railway</h2><p>Axles, wheelsets, bogie castings, and coupling components for rolling stock.</p></div>
+          <div class="detail-controls" role="group" aria-label="Photograph views for Railway" hidden>
+            <button type="button" aria-pressed="true">Overview</button><button type="button" data-x="0.24" data-y="0.6" data-zoom="1.85" aria-pressed="false">Coil springs</button><button type="button" data-x="0.76" data-y="0.52" data-zoom="1.85" aria-pressed="false">Wheelset</button>
+          </div>
+        </article><article class="sector" id="oil-gas" aria-labelledby="heading-oil-gas">
+          <div class="viewport"><picture>
+        <source type="image/webp" srcset="img/oil-gas-640.webp 640w, img/oil-gas-1280.webp 1280w, img/oil-gas-1920.webp 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px">
+        <img src="img/oil-gas-1280.jpg" srcset="img/oil-gas-640.jpg 640w, img/oil-gas-1280.jpg 1280w, img/oil-gas-1920.jpg 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px" width="1280" height="960" alt="Yellow gas process piping and hand-wheel valves at an industrial plant" loading="lazy" decoding="async">
+      </picture></div>
+          <div class="sector-copy"><h2 id="heading-oil-gas">Oil & Gas</h2><p>Wear-resistant tooling and pressure vessel materials to ASME standards.</p></div>
+          <div class="detail-controls" role="group" aria-label="Photograph views for Oil & Gas" hidden>
+            <button type="button" aria-pressed="true">Overview</button><button type="button" data-x="0.55" data-y="0.16" data-zoom="1.85" aria-pressed="false">Process piping</button><button type="button" data-x="0.63" data-y="0.61" data-zoom="1.85" aria-pressed="false">Hand-wheel valve</button>
+          </div>
+        </article><article class="sector" id="power-energy" aria-labelledby="heading-power-energy">
+          <div class="viewport"><picture>
+        <source type="image/webp" srcset="img/power-energy-640.webp 640w, img/power-energy-1280.webp 1280w, img/power-energy-1920.webp 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px">
+        <img src="img/power-energy-1280.jpg" srcset="img/power-energy-640.jpg 640w, img/power-energy-1280.jpg 1280w, img/power-energy-1920.jpg 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px" width="1280" height="853" alt="Large generator rotor shaft with fan blades resting on workshop stands" loading="lazy" decoding="async">
+      </picture></div>
+          <div class="sector-copy"><h2 id="heading-power-energy">Power & Energy</h2><p>Turbine blades, generator shafts, and transmission components.</p></div>
+          <div class="detail-controls" role="group" aria-label="Photograph views for Power & Energy" hidden>
+            <button type="button" aria-pressed="true">Overview</button><button type="button" data-x="0.55" data-y="0.45" data-zoom="1.85" aria-pressed="false">Fan blades</button><button type="button" data-x="0.76" data-y="0.58" data-zoom="1.85" aria-pressed="false">Rotor shaft</button>
+          </div>
+        </article><article class="sector" id="sprocket" aria-labelledby="heading-sprocket">
+          <div class="viewport"><picture>
+        <source type="image/webp" srcset="img/sprocket-640.webp 640w, img/sprocket-1280.webp 1280w, img/sprocket-1920.webp 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px">
+        <img src="img/sprocket-1280.jpg" srcset="img/sprocket-640.jpg 640w, img/sprocket-1280.jpg 1280w, img/sprocket-1920.jpg 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px" width="1280" height="1920" alt="Meshed steel gears and sprockets inside an open gearbox housing" loading="lazy" decoding="async">
+      </picture></div>
+          <div class="sector-copy"><h2 id="heading-sprocket">Chain Drives &amp; Conveyors</h2><p>Induction hardened sprocket teeth, chain wheels, and drive components for material handling.</p></div>
+          <div class="detail-controls" role="group" aria-label="Photograph views for Chain Drives &amp; Conveyors" hidden>
+            <button type="button" aria-pressed="true">Overview</button><button type="button" data-x="0.7" data-y="0.24" data-zoom="1.85" aria-pressed="false">Upper gear teeth</button><button type="button" data-x="0.31" data-y="0.76" data-zoom="1.85" aria-pressed="false">Lower gear mesh</button>
+          </div>
+        </article><article class="sector" id="general-engineering" aria-labelledby="heading-general-engineering">
+          <div class="viewport"><picture>
+        <source type="image/webp" srcset="img/general-engineering-640.webp 640w, img/general-engineering-1280.webp 1280w, img/general-engineering-1920.webp 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px">
+        <img src="img/general-engineering-1280.jpg" srcset="img/general-engineering-640.jpg 640w, img/general-engineering-1280.jpg 1280w, img/general-engineering-1920.jpg 1920w" sizes="(max-width:759px) calc(100vw - 40px), (max-width:1440px) 67vw, 960px" width="1280" height="853" alt="Bundles of bright steel round bar stacked in a warehouse" loading="lazy" decoding="async">
+      </picture></div>
+          <div class="sector-copy"><h2 id="heading-general-engineering">General Engineering</h2><p>Dies, moulds, tooling, and heavy fabrications.</p></div>
+          <div class="detail-controls" role="group" aria-label="Photograph views for General Engineering" hidden>
+            <button type="button" aria-pressed="true">Overview</button><button type="button" data-x="0.87" data-y="0.89" data-zoom="3.2" aria-pressed="false">Bar bundles</button><button type="button" data-x="0.5" data-y="0.74" data-zoom="1.85" aria-pressed="false">Round bar ends</button>
+          </div>
+        </article></div></div>
+    </main>
+    <script src="industry-explorer.js" defer></script>
+    <footer class="footer"><div class="footer-inner">
   <div class="footer-top">
     <div>
       <div class="footer-logo-row">
@@ -460,7 +433,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 <a href="hardening-and-tempering">Hardening &amp; Tempering</a>
       <a href="heat-treatment">Heat Treatment</a><a href="annealing">Annealing</a><a href="normalising">Normalising</a><a href="solution-annealing">Solution Annealing</a><a href="stress-relieving">Stress Relieving</a><a href="flame-hardening">Flame Hardening</a>
       <a href="material-testing">Material Testing</a></div></div>
-    <div><div class="footer-col-title">Company</div><div class="footer-links"><a href="about">About Us</a><a href="industries">Industries</a><a href="process">Our Process</a><a href="services">Services</a><a href="faq">FAQ</a></div></div>
+    <div><div class="footer-col-title">Company</div><div class="footer-links"><a href="about">About Us</a><a aria-current="page" href="industries">Industries</a><a href="process">Our Process</a><a href="services">Services</a><a href="faq">FAQ</a></div></div>
     <div><div class="footer-col-title">Get in touch</div><div class="footer-links"><a href="contact">Contact Us</a><a href="tel:+919825321695">Call the plant</a><a href="mailto:mettestlab@yahoo.com">Email us</a></div></div>
   </div>
   <div class="footer-bottom">

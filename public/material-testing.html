@@ -444,7 +444,8 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 }
 </style>
 <noscript><style>.marquee-track,.about-photo-strip.is-carousel .about-photo-track{animation:none!important;transform:none!important}.marquee-wrap>div[style],.about-photo-strip.is-carousel{overflow-x:auto!important}.marquee-group[aria-hidden],.about-photo-clones{display:none!important}.cycle-fade{opacity:1!important}</style></noscript>
-</head>
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="interior.css"></head>
 <body>
 <nav class="nav">
   <a class="nav-brand" href="/" style="text-decoration:none">
@@ -456,14 +457,14 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
     </div>
     <div><div class="nav-wordmark">Met-Test Laboratories</div><div class="nav-sub">All Types of Material Heat Treatment</div></div>
   </a>
-  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services" class="active">Services</a><a href="process">Process</a><a href="industries">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services" class="active" aria-current="location">Services</a><a href="process">Process</a><a href="industries">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
 </nav>
 <div style="padding-top:2rem"><div class="sec">
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="/">Home</a><span aria-hidden="true">/</span><a href="services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Material Testing</span>
   </nav>
   <div class="sec-header">
-    <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">Services</span></div>
+
     <h1 class="sec-title">Material Testing</h1>
     <div class="sec-body">Heat treatment without verification is an assumption. Our laboratory sits on the same floor as the furnaces, which means hardness, mechanical properties and internal soundness are confirmed on the treated part before it is released, and every figure that appears on a certificate traces back to an instrument you can come and look at.</div>
   </div>
@@ -476,7 +477,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       <p class="svc-page-p">Ultrasonic flaw detection with an Einstein-II DGS set, for sub-surface defects and internal soundness. Magnetic particle inspection on a Magnaflux Y2 for surface and near-surface cracks in ferrous work. Dye penetrant for surface-breaking defects on finished components, including non-ferrous.</p>
       <h2 class="svc-page-h">Testing as a service in its own right</h2>
       <p class="svc-page-p">The laboratory is not reserved for our own heat treatment work. If you need a hardness survey, a tensile result or an NDT report on components treated elsewhere, or on material you are about to buy, send them in with the specification you are testing against.</p>
-      <p class="svc-page-p"><a class="svc-page-link" href="process">How results reach your certificate &rarr;</a></p>
+      <p class="svc-page-p"><a class="svc-page-link" href="process">How results reach your certificate</a></p>
     </div>
     <aside class="svc-page-side">
       <div class="svc-page-card">
@@ -527,11 +528,11 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
   <div class="svc-page-related">
     <h2 class="svc-page-h">Related services</h2>
     <div class="svc-related-grid">
-      <a class="svc-related-card" href="induction-hardening"><span class="svc-related-name">Induction Hardening</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="inductor-manufacturing"><span class="svc-related-name">Inductor Manufacturing</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="hardening-and-tempering"><span class="svc-related-name">Hardening &amp; Tempering</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="heat-treatment"><span class="svc-related-name">Heat Treatment</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="services"><span class="svc-related-name">All services</span><span class="svc-related-go">View &rarr;</span></a>
+      <a class="svc-related-card" href="induction-hardening"><span class="svc-related-name">Induction Hardening</span></a>
+      <a class="svc-related-card" href="inductor-manufacturing"><span class="svc-related-name">Inductor Manufacturing</span></a>
+      <a class="svc-related-card" href="hardening-and-tempering"><span class="svc-related-name">Hardening &amp; Tempering</span></a>
+      <a class="svc-related-card" href="heat-treatment"><span class="svc-related-name">Heat Treatment</span></a>
+      <a class="svc-related-card" href="services"><span class="svc-related-name">All services</span></a>
     </div>
   </div>
 </div></div>
@@ -558,7 +559,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 <a href="induction-hardening">Induction Hardening</a>
 <a href="hardening-and-tempering">Hardening &amp; Tempering</a>
       <a href="heat-treatment">Heat Treatment</a><a href="annealing">Annealing</a><a href="normalising">Normalising</a><a href="solution-annealing">Solution Annealing</a><a href="stress-relieving">Stress Relieving</a><a href="flame-hardening">Flame Hardening</a>
-      <a href="material-testing">Material Testing</a></div></div>
+      <a aria-current="page" href="material-testing">Material Testing</a></div></div>
     <div><div class="footer-col-title">Company</div><div class="footer-links"><a href="about">About Us</a><a href="industries">Industries</a><a href="process">Our Process</a><a href="services">Services</a><a href="faq">FAQ</a></div></div>
     <div><div class="footer-col-title">Get in touch</div><div class="footer-links"><a href="contact">Contact Us</a><a href="tel:+919825321695">Call the plant</a><a href="mailto:mettestlab@yahoo.com">Email us</a></div></div>
   </div>

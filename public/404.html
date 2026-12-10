@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<base href="/">
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="dCB2xknubwbifTkm2eV2Jt1QKFeLk6wX567fDKQc4XI">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -323,7 +324,8 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 .legal .updated{font-size:12px;color:var(--dim);margin-bottom:2rem}
 </style>
 <noscript><style>.marquee-track,.about-photo-strip.is-carousel .about-photo-track{animation:none!important;transform:none!important}.marquee-wrap>div[style],.about-photo-strip.is-carousel{overflow-x:auto!important}.marquee-group[aria-hidden],.about-photo-clones{display:none!important}.cycle-fade{opacity:1!important}</style></noscript>
-</head>
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="interior.css"></head>
 <body>
 <nav class="nav">
   <a class="nav-brand" href="/" style="text-decoration:none">
@@ -346,8 +348,8 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
   </p>
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:3rem">
     <a class="btn-primary" href="/">Back to Home</a>
-    <a class="btn-outline" href="services">View Services</a>
-    <a class="btn-outline" href="contact">Contact Us</a>
+    <a class="aux-link" href="services">View Services</a>
+    <a class="aux-link" href="contact">Contact Us</a>
   </div>
   <div style="border-top:1px solid var(--border);padding-top:2rem">
     <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1rem">All pages</div>

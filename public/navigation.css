@@ -1,0 +1,4 @@
+/* Match the approved Home underline on the current page or section. */
+.nav-links a[aria-current]{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.footer a[aria-current="page"]{text-decoration-line:underline!important;text-decoration-thickness:1px;text-underline-offset:4px}
+

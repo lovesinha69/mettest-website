@@ -1,0 +1,124 @@
+/* Services catalogue: a fixed reading order for every process. */
+#services {
+  --column-gap: clamp(1.5rem, 3vw, 2.25rem);
+  --catalogue-columns: minmax(0, 1.045fr) minmax(0, 1fr) minmax(0, .70fr);
+}
+#services .sec-header {
+  display: grid;
+  grid-template-columns: var(--catalogue-columns);
+  gap: .65rem var(--column-gap);
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+#services .sec-eyebrow { grid-column: 1 / -1; margin: 0 }
+#services .sec-title { grid-column: 1 }
+#services .sec-body { grid-column: 2 / -1; max-width: 52ch; margin: 0 }
+
+#services .svc-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  grid-template-areas: "film copy";
+  gap: 0 var(--column-gap);
+  align-items: start;
+  padding-block: clamp(1.75rem, 3.2vw, 2.75rem);
+  border: 0;
+  border-top: 1px solid #343639;
+}
+#services .svc-detail-body { grid-area: copy }
+#services .svc-detail-title { margin: 0 0 .75rem }
+#services .svc-detail-desc { margin: 0; max-width: 60ch }
+#services .svc-detail-media {
+  grid-area: film;
+  align-self: center;
+  width: 100%;
+  border: 0;
+  border-radius: 3px;
+}
+#services .svc-detail-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .35rem;
+}
+#services .svc-detail-more:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px }
+
+#services .svc-detail-specs {
+  display: grid;
+  align-content: start;
+  gap: .45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#services .svc-detail-specs > div {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.55fr);
+  gap: .85rem;
+}
+#services .svc-detail-specs > div + div {
+  border-top: 1px solid var(--border);
+  padding-top: .45rem;
+}
+#services .svc-detail-specs dt,
+#services .svc-detail-specs dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#services .svc-detail-specs dt { color: var(--fg); font-weight: 600 }
+#services .svc-detail-specs dd { color: var(--muted); font-weight: 300 }
+
+@media (min-width: 800px) {
+  #services .svc-detail.reverse {
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    grid-template-areas: "copy film";
+  }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  #services { padding-inline: 36px; --catalogue-columns: minmax(0, 1.08fr) minmax(0, 1fr) }
+}
+@media (max-width: 799px) {
+  #services .svc-detail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "film";
+    row-gap: .5rem;
+    padding-block: 1.65rem;
+  }
+}
+@media (max-width: 639px) {
+  #services { padding-inline: 20px }
+  #services .svc-detail-specs > div { grid-template-columns: minmax(0,.85fr) minmax(0,1.4fr) }
+  #services .sec-header { display: block; margin-bottom: 1.75rem }
+  #services .sec-eyebrow { margin-bottom: .65rem }
+  #services .sec-body { margin-top: .65rem }
+}
+
+/* Keep the whole thumbnail clickable around the original centered play control. */
+#services .svc-detail-play {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+#services .svc-detail-play svg {
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  padding: 17px 15.5px 17px 18.5px;
+  color: white;
+  background: rgba(232,74,28,.92);
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  border-radius: 50%;
+}
+#services .svc-detail-play:is(:hover,:focus-visible) svg { background: var(--accent2) }
+#services .svc-detail-play:focus-visible { outline: 3px solid var(--accent2); outline-offset: -4px }
+

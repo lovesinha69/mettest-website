@@ -444,7 +444,8 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 }
 </style>
 <noscript><style>.marquee-track,.about-photo-strip.is-carousel .about-photo-track{animation:none!important;transform:none!important}.marquee-wrap>div[style],.about-photo-strip.is-carousel{overflow-x:auto!important}.marquee-group[aria-hidden],.about-photo-clones{display:none!important}.cycle-fade{opacity:1!important}</style></noscript>
-</head>
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="interior.css"></head>
 <body>
 <nav class="nav">
   <a class="nav-brand" href="/" style="text-decoration:none">
@@ -456,14 +457,14 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
     </div>
     <div><div class="nav-wordmark">Met-Test Laboratories</div><div class="nav-sub">All Types of Material Heat Treatment</div></div>
   </a>
-  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services" class="active">Services</a><a href="process">Process</a><a href="industries">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services" class="active" aria-current="location">Services</a><a href="process">Process</a><a href="industries">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
 </nav>
 <div style="padding-top:2rem"><div class="sec">
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="/">Home</a><span aria-hidden="true">/</span><a href="services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Inductor Manufacturing</span>
   </nav>
   <div class="sec-header">
-    <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">Services</span></div>
+
     <h1 class="sec-title">Inductor Manufacturing</h1>
     <div class="sec-body">An induction coil is not a generic part. It is the tool that decides where the heat goes, how deep it reaches and how evenly it spreads around a component, and a coil that nearly fits produces a case that nearly meets the drawing. We design and build inductors in-house, for our own hardening work and for customers running their own machines.</div>
   </div>
@@ -476,7 +477,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       <p class="svc-page-p">On gear teeth, splines and internal bores, the field needs steering rather than simply applying. Flux concentrators pull the field into the region that has to harden and keep it out of regions that must not, which is what makes single-tooth and contour hardening practical on geometries a plain encircling coil would heat indiscriminately.</p>
       <h2 class="svc-page-h">Built to your specification</h2>
       <p class="svc-page-p">Coils are brazed from material of your choice to the profile the work requires. If you run your own induction equipment and need a coil built or replaced, send the part drawing and the machine details and we will quote against them.</p>
-      <p class="svc-page-p"><a class="svc-page-link" href="induction-hardening">See the hardening these coils do &rarr;</a></p>
+      <p class="svc-page-p"><a class="svc-page-link" href="induction-hardening">See the hardening these coils do</a></p>
     </div>
     <aside class="svc-page-side">
       <div class="svc-page-card">
@@ -524,11 +525,11 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
   <div class="svc-page-related">
     <h2 class="svc-page-h">Related services</h2>
     <div class="svc-related-grid">
-      <a class="svc-related-card" href="induction-hardening"><span class="svc-related-name">Induction Hardening</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="hardening-and-tempering"><span class="svc-related-name">Hardening &amp; Tempering</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="heat-treatment"><span class="svc-related-name">Heat Treatment</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="annealing"><span class="svc-related-name">Annealing</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="services"><span class="svc-related-name">All services</span><span class="svc-related-go">View &rarr;</span></a>
+      <a class="svc-related-card" href="induction-hardening"><span class="svc-related-name">Induction Hardening</span></a>
+      <a class="svc-related-card" href="hardening-and-tempering"><span class="svc-related-name">Hardening &amp; Tempering</span></a>
+      <a class="svc-related-card" href="heat-treatment"><span class="svc-related-name">Heat Treatment</span></a>
+      <a class="svc-related-card" href="annealing"><span class="svc-related-name">Annealing</span></a>
+      <a class="svc-related-card" href="services"><span class="svc-related-name">All services</span></a>
     </div>
   </div>
 </div></div>
@@ -551,7 +552,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
         <div class="footer-contact-row"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M12 11a2 2 0 1 0 0-.01M12 21c-4-4.4-8-6.9-8-11a8 8 0 1 1 16 0c0 4.1-4 6.6-8 11z"/></svg>Plot No. C-1-10, Road No. B-10, G.I.D.C. Estate, V.U. Nagar - 388121, Dist. Anand, Gujarat, India</div>
       </div>
     </div>
-    <div><div class="footer-col-title">Services</div><div class="footer-links"><a href="inductor-manufacturing">Inductor Manufacturing</a>
+    <div><div class="footer-col-title">Services</div><div class="footer-links"><a aria-current="page" href="inductor-manufacturing">Inductor Manufacturing</a>
 <a href="induction-hardening">Induction Hardening</a>
 <a href="hardening-and-tempering">Hardening &amp; Tempering</a>
       <a href="heat-treatment">Heat Treatment</a><a href="annealing">Annealing</a><a href="normalising">Normalising</a><a href="solution-annealing">Solution Annealing</a><a href="stress-relieving">Stress Relieving</a><a href="flame-hardening">Flame Hardening</a>

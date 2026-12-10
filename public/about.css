@@ -1,0 +1,46 @@
+.about-review {
+  --rule:#363838;
+  --copy:#b6b9b7;
+  max-width:1440px;
+  margin-inline:auto;
+  padding:clamp(2rem,4vw,3.75rem) clamp(20px,4.5vw,68px) clamp(2.5rem,4vw,4rem);
+}
+.about-intro,.about-history {
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  column-gap:clamp(28px,4vw,64px);
+}
+.about-intro {align-items:center;padding-bottom:clamp(26px,3.4vw,52px)}
+.about-intro-copy .sec-title {letter-spacing:.025em;text-wrap:balance}
+.about-intro-copy .sec-body {max-width:48ch;color:var(--copy);margin-top:1rem}
+.about-review .about-story-media {border-radius:2px}
+.about-film {min-width:0}
+.about-history {border-top:1px solid var(--rule);align-items:start;padding-block:clamp(26px,3.2vw,48px)}
+.about-history .about-story-year {font:500 12px/1.4 Inter,sans-serif;letter-spacing:.025em;margin-bottom:.65rem}
+.about-history .about-story-title {letter-spacing:.025em;margin:0}
+.about-history .about-story-text {color:var(--copy);max-width:72ch;margin:0}
+.about-history .about-story-text + .about-story-text {margin-top:.8rem}
+.about-history .about-photo-strip {grid-column:1/-1;min-width:0;margin-top:clamp(20px,2.2vw,36px)}
+.about-review .about-leadership {margin:0;border-top:1px solid var(--rule);padding-top:clamp(26px,3vw,44px);scroll-margin-top:80px}
+.about-review .about-leadership-header {margin-bottom:1.25rem}
+.about-review .about-leadership-title {letter-spacing:.025em}
+.about-review .leader-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 24px}
+.about-review .leader-card {display:block;min-width:0}
+.about-review .leader-photo {border-radius:2px}
+.about-review .leader-info {display:block;padding:1rem 0 0}
+.about-review .leader-role {font-size:11.5px;line-height:1.5;letter-spacing:.025em;text-transform:none;color:var(--accent2);margin:.25rem 0 .65rem}
+.about-review .leader-bio {font-size:13.5px;line-height:1.65;color:var(--copy);max-width:62ch}
+.lightbox .lightbox-nav,.lightbox .modal-close {width:44px;height:44px}
+@media (max-width:1023px) {
+  .about-review .leader-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:799px) {
+  .about-review {padding:2rem 20px 2.5rem}
+  .about-intro,.about-history {grid-template-columns:minmax(0,1fr)}
+  .about-intro {row-gap:1.25rem}
+  .about-intro-copy .sec-body {margin-top:.75rem;max-width:65ch}
+  .about-story-body {margin-top:1rem}
+}
+@media (max-width:599px) {
+  .about-review .leader-grid {grid-template-columns:minmax(0,1fr)}
+}

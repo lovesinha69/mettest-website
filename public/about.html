@@ -385,7 +385,9 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 }
 </style>
 <noscript><style>.marquee-track,.about-photo-strip.is-carousel .about-photo-track{animation:none!important;transform:none!important}.marquee-wrap>div[style],.about-photo-strip.is-carousel{overflow-x:auto!important}.marquee-group[aria-hidden],.about-photo-clones{display:none!important}.cycle-fade{opacity:1!important}</style></noscript>
-</head>
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="interior.css">
+<link rel="stylesheet" href="about.css"></head>
 <body>
 <nav class="nav">
   <a class="nav-brand" href="/" style="text-decoration:none">
@@ -397,28 +399,29 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
     </div>
     <div><div class="nav-wordmark">Met-Test Laboratories</div><div class="nav-sub">All Types of Material Heat Treatment</div></div>
   </a>
-  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services">Services</a><a href="process">Process</a><a href="industries">Industries</a><a href="about" class="active">About</a><a href="contact">Contact</a></div>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services">Services</a><a href="process">Process</a><a href="industries">Industries</a><a href="about" class="active" aria-current="page">About</a><a href="contact">Contact</a></div>
 </nav>
-<div style="padding-top:2rem"><div class="sec" id="about">
-  <div class="sec-header">
-    <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">About us</span></div>
+<main class="about-review" id="about">
+  <header class="about-intro">
+    <div class="about-intro-copy">
+    <div class="sec-eyebrow"><span class="sec-eyebrow-text">About us</span></div>
     <h1 class="sec-title">Three decades of<br>metal, fire, and precision.</h1>
-    <div class="sec-body">Met-Test Laboratories began as a two-furnace workshop and grew into a facility trusted by some of India's largest industrial names, without ever losing sight of the craft at its core.</div>
-  </div>
-
-  <div class="about-story">
-    <div class="about-story-media" data-yt-id="VLrszuRYlQ4" data-yt-title="Inside Met-Test Laboratories">
-        <picture class="video-poster-pic"><source type="image/webp" srcset="img/video/about-story-640.webp 640w, img/video/about-story-1280.webp 1280w" sizes="(max-width:860px) calc(100vw - 80px), 572px"><img class="video-poster" src="img/video/about-story-1280.jpg" srcset="img/video/about-story-640.jpg 640w, img/video/about-story-1280.jpg 1280w" sizes="(max-width:860px) calc(100vw - 80px), 572px" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
-      <button class="svc-detail-play about-story-play hidden" aria-label="Play video">
+    <div class="sec-body">Met-Test Laboratories began as a two-furnace workshop and grew into a facility trusted by some of India's largest industrial names, without ever losing sight of the craft at its core.</div></div>
+    <div class="about-film">
+      <div class="about-story-media" data-yt-id="VLrszuRYlQ4" data-yt-title="Inside Met-Test Laboratories">
+        <picture class="video-poster-pic"><source type="image/webp" srcset="img/video/about-story-640.webp 640w, img/video/about-story-1280.webp 1280w" sizes="(max-width:799px) calc(100vw - 40px), (max-width:1440px) 54vw, 785px"><img class="video-poster" src="img/video/about-story-1280.jpg" srcset="img/video/about-story-640.jpg 640w, img/video/about-story-1280.jpg 1280w" sizes="(max-width:799px) calc(100vw - 40px), (max-width:1440px) 54vw, 785px" width="1280" height="720" alt="" loading="eager" fetchpriority="high" decoding="async"></picture>
+      <button class="svc-detail-play about-story-play hidden" type="button" aria-label="Play Inside Met-Test Laboratories">
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       </button>
     </div>
-    <div class="about-story-body">
-      <div class="about-story-year">Est. 1998</div>
-      <h2 class="about-story-title">From a two-furnace workshop<br>to a full metallurgical facility.</h2>
-      <p class="about-story-text">Met-Test Laboratories was founded on a simple conviction: that heat treatment is a craft as much as a process, and that the industries relying on it deserve a partner who treats every batch, whether one piece or ten thousand, with the same discipline. What began with two furnaces and a handful of skilled hands has grown, year over year, into a facility spanning multiple furnace lines, an in-house metallurgical lab, and a dedicated inductor manufacturing plant.</p>
-      <p class="about-story-text">The equipment has changed. The standards we hold ourselves to haven't. Every standard we work to is applied the same way the business was built; one correctly treated batch at a time.</p>
-      <div class="about-photo-strip is-carousel" id="aboutGallery" style="--revolve:41s">
+    </div>
+  </header>
+  <section class="about-history" aria-labelledby="story-title">
+    <div><div class="about-story-year">Est. 1998</div>
+      <h2 class="about-story-title" id="story-title">From a two-furnace workshop<br>to a full metallurgical facility.</h2></div>
+    <div class="about-story-body"><p class="about-story-text">Met-Test Laboratories was founded on a simple conviction: that heat treatment is a craft as much as a process, and that the industries relying on it deserve a partner who treats every batch, whether one piece or ten thousand, with the same discipline. What began with two furnaces and a handful of skilled hands has grown, year over year, into a facility spanning multiple furnace lines, an in-house metallurgical lab, and a dedicated inductor manufacturing plant.</p>
+      <p class="about-story-text">The equipment has changed. The standards we hold ourselves to haven't. Every standard we work to is applied the same way the business was built; one correctly treated batch at a time.</p></div>
+    <div class="about-photo-strip is-carousel" id="aboutGallery" style="--revolve:41s">
         <div class="about-photo-track">
           <button class="about-photo-thumb" type="button" data-index="0" data-full="img/gallery/01-shop-floor-fixtures-2400.webp" data-full-jpg="img/gallery/01-shop-floor-fixtures-2400.jpg" data-alt="Component fixtures racked on the shop floor" aria-label="Enlarge photo: Component fixtures racked on the shop floor">
             <picture><source type="image/webp" srcset="img/gallery/01-shop-floor-fixtures-240.webp 240w, img/gallery/01-shop-floor-fixtures-480.webp 480w" sizes="(max-width:520px) 68px, 137px"><img src="img/gallery/01-shop-floor-fixtures-480.jpg" srcset="img/gallery/01-shop-floor-fixtures-240.jpg 240w, img/gallery/01-shop-floor-fixtures-480.jpg 480w" sizes="(max-width:520px) 68px, 137px" width="480" height="480" alt="Component fixtures racked on the shop floor" loading="lazy" decoding="async"></picture>
@@ -482,21 +485,19 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
           </button></span>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div class="about-leadership">
+  </section>
+  <section class="about-leadership" id="leadership" aria-label="Leadership">
     <div class="about-leadership-header">
-      <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">Leadership</span></div>
-      <div class="about-leadership-title">The people behind the furnace.</div>
+      <div class="sec-eyebrow"><span class="sec-eyebrow-text">Leadership</span></div>
+      <h2 class="about-leadership-title">The people behind the furnace.</h2>
     </div>
     <div class="leader-grid">
 
       <div class="leader-card">
         <div class="leader-photo">
           <picture class="leader-portrait">
-            <source type="image/webp" srcset="img/ranjit-sinha-320.webp 320w, img/ranjit-sinha-640.webp 640w, img/ranjit-sinha-960.webp 960w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 58px), 280px">
-            <img src="img/ranjit-sinha-960.jpg" srcset="img/ranjit-sinha-320.jpg 320w, img/ranjit-sinha-640.jpg 640w, img/ranjit-sinha-960.jpg 960w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 58px), 280px" width="960" height="960" alt="Ranjit Sinha, Founder and CEO of Met-Test Laboratories" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="img/ranjit-sinha-320.webp 320w, img/ranjit-sinha-640.webp 640w, img/ranjit-sinha-960.webp 960w" sizes="auto, (max-width:599px) calc(100vw - 40px), (max-width:799px) calc(50vw - 32px), (max-width:1023px) calc(45.5vw - 12px), (max-width:1440px) calc(22.75vw - 18px), 310px">
+            <img src="img/ranjit-sinha-960.jpg" srcset="img/ranjit-sinha-320.jpg 320w, img/ranjit-sinha-640.jpg 640w, img/ranjit-sinha-960.jpg 960w" sizes="auto, (max-width:599px) calc(100vw - 40px), (max-width:799px) calc(50vw - 32px), (max-width:1023px) calc(45.5vw - 12px), (max-width:1440px) calc(22.75vw - 18px), 310px" width="960" height="960" alt="Ranjit Sinha, Founder and CEO of Met-Test Laboratories" loading="lazy" decoding="async">
           </picture>
         </div>
         <div class="leader-info">
@@ -509,8 +510,8 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       <div class="leader-card">
         <div class="leader-photo">
           <picture class="leader-portrait">
-            <source type="image/webp" srcset="img/laxman-prasad-singh-320.webp 320w, img/laxman-prasad-singh-640.webp 640w, img/laxman-prasad-singh-960.webp 960w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 58px), 280px">
-            <img src="img/laxman-prasad-singh-960.jpg" srcset="img/laxman-prasad-singh-320.jpg 320w, img/laxman-prasad-singh-640.jpg 640w, img/laxman-prasad-singh-960.jpg 960w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 58px), 280px" width="960" height="960" alt="Laxman Prasad Singh, Metallurgical Engineer at Met-Test Laboratories" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="img/laxman-prasad-singh-320.webp 320w, img/laxman-prasad-singh-640.webp 640w, img/laxman-prasad-singh-960.webp 960w" sizes="auto, (max-width:599px) calc(100vw - 40px), (max-width:799px) calc(50vw - 32px), (max-width:1023px) calc(45.5vw - 12px), (max-width:1440px) calc(22.75vw - 18px), 310px">
+            <img src="img/laxman-prasad-singh-960.jpg" srcset="img/laxman-prasad-singh-320.jpg 320w, img/laxman-prasad-singh-640.jpg 640w, img/laxman-prasad-singh-960.jpg 960w" sizes="auto, (max-width:599px) calc(100vw - 40px), (max-width:799px) calc(50vw - 32px), (max-width:1023px) calc(45.5vw - 12px), (max-width:1440px) calc(22.75vw - 18px), 310px" width="960" height="960" alt="Laxman Prasad Singh, Metallurgical Engineer at Met-Test Laboratories" loading="lazy" decoding="async">
           </picture>
         </div>
         <div class="leader-info">
@@ -523,8 +524,8 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       <div class="leader-card">
         <div class="leader-photo">
           <picture class="leader-portrait">
-            <source type="image/webp" srcset="img/animesh-kumar-320.webp 320w, img/animesh-kumar-640.webp 640w, img/animesh-kumar-960.webp 960w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 58px), 280px">
-            <img src="img/animesh-kumar-960.jpg" srcset="img/animesh-kumar-320.jpg 320w, img/animesh-kumar-640.jpg 640w, img/animesh-kumar-960.jpg 960w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 58px), 280px" width="960" height="960" alt="Animesh Kumar, NDT Engineer at Met-Test Laboratories" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="img/animesh-kumar-320.webp 320w, img/animesh-kumar-640.webp 640w, img/animesh-kumar-960.webp 960w" sizes="auto, (max-width:599px) calc(100vw - 40px), (max-width:799px) calc(50vw - 32px), (max-width:1023px) calc(45.5vw - 12px), (max-width:1440px) calc(22.75vw - 18px), 310px">
+            <img src="img/animesh-kumar-960.jpg" srcset="img/animesh-kumar-320.jpg 320w, img/animesh-kumar-640.jpg 640w, img/animesh-kumar-960.jpg 960w" sizes="auto, (max-width:599px) calc(100vw - 40px), (max-width:799px) calc(50vw - 32px), (max-width:1023px) calc(45.5vw - 12px), (max-width:1440px) calc(22.75vw - 18px), 310px" width="960" height="960" alt="Animesh Kumar, NDT Engineer at Met-Test Laboratories" loading="lazy" decoding="async">
           </picture>
         </div>
         <div class="leader-info">
@@ -537,8 +538,8 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       <div class="leader-card">
         <div class="leader-photo">
           <picture class="leader-portrait">
-            <source type="image/webp" srcset="img/love-sinha-320.webp 320w, img/love-sinha-546.webp 546w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 58px), 280px">
-            <img src="img/love-sinha-546.jpg" srcset="img/love-sinha-320.jpg 320w, img/love-sinha-546.jpg 546w" sizes="(max-width:520px) calc(100vw - 80px), (max-width:860px) calc(50vw - 58px), 280px" width="546" height="546" alt="Love Sinha, IT Administrator at Met-Test Laboratories" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="img/love-sinha-320.webp 320w, img/love-sinha-546.webp 546w" sizes="auto, (max-width:599px) calc(100vw - 40px), (max-width:799px) calc(50vw - 32px), (max-width:1023px) calc(45.5vw - 12px), (max-width:1440px) calc(22.75vw - 18px), 310px">
+            <img src="img/love-sinha-546.jpg" srcset="img/love-sinha-320.jpg 320w, img/love-sinha-546.jpg 546w" sizes="auto, (max-width:599px) calc(100vw - 40px), (max-width:799px) calc(50vw - 32px), (max-width:1023px) calc(45.5vw - 12px), (max-width:1440px) calc(22.75vw - 18px), 310px" width="546" height="546" alt="Love Sinha, IT Administrator at Met-Test Laboratories" loading="lazy" decoding="async">
           </picture>
         </div>
         <div class="leader-info">
@@ -549,10 +550,9 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       </div>
 
     </div>
-  </div>
-</div>
-
-</div><footer class="footer"><div class="footer-inner">
+  </section>
+</main>
+<footer class="footer"><div class="footer-inner">
   <div class="footer-top">
     <div>
       <div class="footer-logo-row">
@@ -576,7 +576,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 <a href="hardening-and-tempering">Hardening &amp; Tempering</a>
       <a href="heat-treatment">Heat Treatment</a><a href="annealing">Annealing</a><a href="normalising">Normalising</a><a href="solution-annealing">Solution Annealing</a><a href="stress-relieving">Stress Relieving</a><a href="flame-hardening">Flame Hardening</a>
       <a href="material-testing">Material Testing</a></div></div>
-    <div><div class="footer-col-title">Company</div><div class="footer-links"><a href="about">About Us</a><a href="industries">Industries</a><a href="process">Our Process</a><a href="services">Services</a><a href="faq">FAQ</a></div></div>
+    <div><div class="footer-col-title">Company</div><div class="footer-links"><a aria-current="page" href="about">About Us</a><a href="industries">Industries</a><a href="process">Our Process</a><a href="services">Services</a><a href="faq">FAQ</a></div></div>
     <div><div class="footer-col-title">Get in touch</div><div class="footer-links"><a href="contact">Contact Us</a><a href="tel:+919825321695">Call the plant</a><a href="mailto:mettestlab@yahoo.com">Email us</a></div></div>
   </div>
   <div class="footer-bottom">
@@ -995,5 +995,6 @@ document.querySelectorAll('[data-motion-target]').forEach(button => {
   });
 });
 </script>
+<script src="about.js"></script>
 </body>
 </html>

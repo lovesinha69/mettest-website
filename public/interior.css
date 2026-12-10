@@ -1,0 +1,60 @@
+/* Interior-page preview. Body type and colours come from each original page. */
+.sec-eyebrow,.sec-eyebrow-text { letter-spacing:.025em;text-transform:none }
+.sec-eyebrow-text { font-size:12px }
+.svc-detail-foot { align-items:baseline;gap:.4rem 1rem }
+.svc-tags { gap:.3rem .85rem }
+.svc-tag { padding:0;border:0;font-size:11px;letter-spacing:.01em;text-transform:none;color:var(--muted);font-weight:400 }
+.svc-detail-specs { padding:0;background:none;border:0;border-radius:0;gap:0 }
+.svc-detail-specs li { display:grid;grid-template-columns:minmax(6.5rem,.6fr) minmax(0,1.45fr);gap:.8rem;padding:.55rem 0;border-top:1px solid var(--border) }
+.svc-detail-specs li::before { content:none }
+.svc-detail-specs li span { margin:0;text-transform:none;letter-spacing:0;font-size:12px }
+.svc-detail-more,.svc-page-link,.svc-related-name,.cta-contact-value a,.legal a { text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.23em }
+.svc-detail-more { white-space:normal }
+.svc-page-side { gap:1.5rem }
+.svc-page-card { padding:1rem 0 0;border:0;border-radius:0;border-top:1px solid var(--border);background:transparent }
+.svc-spec { display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:.6rem .8rem;align-items:baseline }
+.svc-spec dt,.svc-spec dd { margin:0;overflow-wrap:anywhere }
+.svc-spec dt { color:var(--muted) }
+.svc-related-grid { gap:0 2rem;grid-template-columns:repeat(2,minmax(0,1fr)) }
+.svc-related-card { min-height:44px;padding:.8rem 0;border:0;border-radius:0;border-bottom:1px solid var(--border);background:transparent }
+.svc-related-card:hover,.svc-related-card:focus-visible { border-color:var(--accent) }
+.svc-related-card:hover .svc-related-name { color:var(--accent2) }
+.process-step { align-items:flex-start;text-align:left }
+.process-step .process-num-label { font:400 1.9rem/1 'Bebas Neue',sans-serif;letter-spacing:.035em;margin-bottom:.75rem }
+.process-step .process-duration { padding:0;border:0;border-radius:0;background:none }
+.pc-grid { display:block;border-top:1px solid var(--border) }
+.pc-card { display:grid;grid-template-columns:minmax(9rem,1fr) minmax(12rem,1.7fr) minmax(6rem,.8fr);gap:.6rem 1.2rem;align-items:baseline;border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;padding:.85rem 0 }
+.pc-card-name,.pc-card-spec { margin:0 }
+.pc-card-spec { text-align:right }
+#process .process-total { background:none;border-inline:0;border-radius:0 }
+.ind-card:hover .ind-photo { transform:none }
+.leader-card,.leader-card:hover { background:transparent;border:0;border-radius:0 }
+.leader-photo { border:0;border-radius:5px;overflow:hidden }
+.leader-info { padding:1.1rem 0 0 }
+.cta-inner h1 em { font-style:normal;color:var(--accent) }
+.cta-contact-grid { border:0;border-radius:0;gap:1.5rem 2.2rem;background:none }
+.cta-contact-card,.cta-contact-card:hover { border-top:1px solid var(--border);padding:1rem 0 0;background:none }
+.cta-contact-label,.cta-detail-item { letter-spacing:.015em;text-transform:none }
+.cta-contact-label { font-size:12px }
+.cta-detail-item,.cta-contact-note { color:var(--muted) }
+.cta-contact-value { overflow-wrap:anywhere;word-break:normal }
+.cta-contact-value a { color:inherit }
+.legal .box { background:none;border:0;border-left:2px solid var(--accent);border-radius:0;padding:.2rem 0 .2rem 1.1rem }
+.aux-link { display:inline-flex;align-items:center;min-height:44px;padding:.35rem .6rem;color:var(--fg);text-decoration:underline;text-underline-offset:.23em;font-size:13px;font-family:inherit;background:none;border:0;cursor:pointer }
+@media(max-width:860px){
+ .process-grid { gap:1.75rem }
+ .process-step { padding:0 }
+}
+@media(max-width:660px){
+ .pc-card { grid-template-columns:minmax(0,1fr);gap:.25rem }
+ .pc-card-spec { text-align:left }
+}
+@media(max-width:520px){
+ .svc-detail-specs li { grid-template-columns:minmax(0,1fr);gap:.18rem }
+ .svc-related-grid { grid-template-columns:minmax(0,1fr) }
+ .svc-spec { grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) }
+ .cta-contact-grid { grid-template-columns:minmax(0,1fr) }
+ .svc-detail-foot { align-items:flex-start;flex-direction:column }
+ .process-step { border-top:1px solid var(--border);padding-top:1rem }
+}
+

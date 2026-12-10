@@ -20,6 +20,14 @@ const path = require('path');
 const dir = process.argv[2] || 'public';
 const p = path.join(dir, 'process.html');
 let h = fs.readFileSync(p, 'utf8');
+// The interactive furnace page already contains the completed process sections.
+if (h.includes('<main class="furnace" id="process">')) {
+  for (const id of ['thermal-cycle','workflow','capacity','instruments','deliverables']) {
+    if (!h.includes(`id="${id}"`)) throw new Error('Missing process section: ' + id);
+  }
+  console.log('Interactive Process page is up to date.');
+  process.exit(0);
+}
 const must = (c, m) => { if (!c) throw new Error(m); };
 
 /* ------------------------------------------------ 1. deepen the five steps */

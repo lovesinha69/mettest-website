@@ -34,12 +34,12 @@ const navEnd = shell.indexOf('</nav>') + 6;
 const footStart = shell.indexOf('<footer');
 must(headEnd > 0 && navStart > 0 && footStart > 0, 'shell landmarks not found');
 
-const styles = shell.slice(headEnd, navStart);          // <style>…</style> + anything between
+const styles = shell.slice(headEnd, navStart).replace('<link rel="stylesheet" href="industry-explorer.css">', '');          // <style>…</style> + anything between
 const nav = shell.slice(navStart, navEnd);
 const tail = shell.slice(footStart);                    // footer + modal + scripts
 
 /* --------------------------------------------------------------- helpers */
-const eyebrow = t => `<div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">${t}</span></div>`;
+
 
 function head(s) {
   const url = `${BASE}/${s.slug}`;
@@ -120,7 +120,6 @@ function body(s, all) {
     <a href="/">Home</a><span aria-hidden="true">/</span><a href="services">Services</a><span aria-hidden="true">/</span><span aria-current="page">${esc(s.name)}</span>
   </nav>
   <div class="sec-header">
-    ${eyebrow('Services')}
     <h1 class="sec-title">${esc(s.name)}</h1>
     <div class="sec-body">${esc(s.lede)}</div>
   </div>
@@ -128,7 +127,7 @@ function body(s, all) {
   <div class="svc-page-grid">
     <div class="svc-page-main">
 ${s.sections.map(sec => `      <h2 class="svc-page-h">${esc(sec.h)}</h2>
-      <p class="svc-page-p">${esc(sec.p)}</p>${sec.link ? `\n      <p class="svc-page-p"><a class="svc-page-link" href="${sec.link.href}">${esc(sec.link.text)} &rarr;</a></p>` : ''}`).join('\n')}
+      <p class="svc-page-p">${esc(sec.p)}</p>${sec.link ? `\n      <p class="svc-page-p"><a class="svc-page-link" href="${sec.link.href}">${esc(sec.link.text)}</a></p>` : ''}`).join('\n')}
     </div>
     <aside class="svc-page-side">
       <div class="svc-page-card">
@@ -166,8 +165,8 @@ ${s.faq.map(([q, a]) => `    <div class="svc-faq-item">
   <div class="svc-page-related">
     <h2 class="svc-page-h">Related services</h2>
     <div class="svc-related-grid">
-${others.map(o => `      <a class="svc-related-card" href="${o.slug}"><span class="svc-related-name">${esc(o.name)}</span><span class="svc-related-go">View &rarr;</span></a>`).join('\n')}
-      <a class="svc-related-card" href="services"><span class="svc-related-name">All services</span><span class="svc-related-go">View &rarr;</span></a>
+${others.map(o => `      <a class="svc-related-card" href="${o.slug}"><span class="svc-related-name">${esc(o.name)}</span></a>`).join('\n')}
+      <a class="svc-related-card" href="services"><span class="svc-related-name">All services</span></a>
     </div>
   </div>
 </div></div>
@@ -219,13 +218,15 @@ const styled = styles.replace('</style>', PAGE_CSS + '</style>');
 must(styled !== styles, 'could not append page css');
 
 // Mark Services as the current section in the nav.
-const navHere = nav.replace('<a href="industries" class="active">', '<a href="industries">')
-                   .replace('<a href="services">', '<a href="services" class="active">');
-must(navHere.includes('<a href="services" class="active">'), 'could not set the active nav item');
+const navHere = nav.replace('<a href="industries" class="active" aria-current="page">', '<a href="industries">')
+                   .replace('<a href="services">', '<a href="services" class="active" aria-current="location">');
+must(navHere.includes('<a href="services" class="active" aria-current="location">'), 'could not set the active nav item');
 
 let written = 0;
 for (const s of cfg.services) {
-  const page = head(s) + styled + navHere + body(s, cfg.services) + tail;
+  const footerHere = tail.replace('<a aria-current="page" href="industries">','<a href="industries">')
+                         .replace(`<a href="${s.slug}">`, `<a aria-current="page" href="${s.slug}">`);
+  const page = head(s) + styled + navHere + body(s, cfg.services) + footerHere;
   fs.writeFileSync(path.join(pubDir, `${s.slug}.html`), page);
   written++;
   const words = body(s, cfg.services).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;

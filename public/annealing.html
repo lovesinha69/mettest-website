@@ -444,7 +444,8 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 }
 </style>
 <noscript><style>.marquee-track,.about-photo-strip.is-carousel .about-photo-track{animation:none!important;transform:none!important}.marquee-wrap>div[style],.about-photo-strip.is-carousel{overflow-x:auto!important}.marquee-group[aria-hidden],.about-photo-clones{display:none!important}.cycle-fade{opacity:1!important}</style></noscript>
-</head>
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="interior.css"></head>
 <body>
 <nav class="nav">
   <a class="nav-brand" href="/" style="text-decoration:none">
@@ -456,14 +457,14 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
     </div>
     <div><div class="nav-wordmark">Met-Test Laboratories</div><div class="nav-sub">All Types of Material Heat Treatment</div></div>
   </a>
-  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services" class="active">Services</a><a href="process">Process</a><a href="industries">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services" class="active" aria-current="location">Services</a><a href="process">Process</a><a href="industries">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
 </nav>
 <div style="padding-top:2rem"><div class="sec">
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="/">Home</a><span aria-hidden="true">/</span><a href="services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Annealing</span>
   </nav>
   <div class="sec-header">
-    <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">Services</span></div>
+
     <h1 class="sec-title">Annealing</h1>
     <div class="sec-body">Annealing is the step that makes the next operation possible. Heating above the critical temperature and cooling slowly softens the material, releases internal stress and restores ductility that cold work or an earlier heat treatment has used up. It is usually not the finish; it is what lets the part be machined, formed or treated properly afterwards.</div>
   </div>
@@ -474,7 +475,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       <p class="svc-page-p">After cold drawing, rolling or heavy forming, when the material has work-hardened to the point where further deformation will crack it. Before machining, when a hard or uneven structure would destroy tooling or refuse to hold a finish. And after welding or a previous treatment has left a structure that will not behave predictably.</p>
       <h2 class="svc-page-h">Slow cooling is the point</h2>
       <p class="svc-page-p">The distinction between annealing and normalising is the cooling rate. Annealing cools slowly, usually in the furnace, which produces the softest and most ductile result. Normalising cools in still air and gives a finer, slightly harder structure. If you are unsure which the drawing intends, send it and we will read it with you.</p>
-      <p class="svc-page-p"><a class="svc-page-link" href="normalising">How normalising differs &rarr;</a></p>
+      <p class="svc-page-p"><a class="svc-page-link" href="normalising">How normalising differs</a></p>
       <h2 class="svc-page-h">Capacity</h2>
       <p class="svc-page-p">Annealing runs across both furnace types, so batch size is rarely the limiting factor. Long sections go into the six-metre gas-fired boxes; deep or awkward work goes into the electric pit furnaces, which take a metre and a half of vertical section.</p>
     </div>
@@ -525,11 +526,11 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
   <div class="svc-page-related">
     <h2 class="svc-page-h">Related services</h2>
     <div class="svc-related-grid">
-      <a class="svc-related-card" href="induction-hardening"><span class="svc-related-name">Induction Hardening</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="inductor-manufacturing"><span class="svc-related-name">Inductor Manufacturing</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="hardening-and-tempering"><span class="svc-related-name">Hardening &amp; Tempering</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="heat-treatment"><span class="svc-related-name">Heat Treatment</span><span class="svc-related-go">View &rarr;</span></a>
-      <a class="svc-related-card" href="services"><span class="svc-related-name">All services</span><span class="svc-related-go">View &rarr;</span></a>
+      <a class="svc-related-card" href="induction-hardening"><span class="svc-related-name">Induction Hardening</span></a>
+      <a class="svc-related-card" href="inductor-manufacturing"><span class="svc-related-name">Inductor Manufacturing</span></a>
+      <a class="svc-related-card" href="hardening-and-tempering"><span class="svc-related-name">Hardening &amp; Tempering</span></a>
+      <a class="svc-related-card" href="heat-treatment"><span class="svc-related-name">Heat Treatment</span></a>
+      <a class="svc-related-card" href="services"><span class="svc-related-name">All services</span></a>
     </div>
   </div>
 </div></div>
@@ -555,7 +556,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
     <div><div class="footer-col-title">Services</div><div class="footer-links"><a href="inductor-manufacturing">Inductor Manufacturing</a>
 <a href="induction-hardening">Induction Hardening</a>
 <a href="hardening-and-tempering">Hardening &amp; Tempering</a>
-      <a href="heat-treatment">Heat Treatment</a><a href="annealing">Annealing</a><a href="normalising">Normalising</a><a href="solution-annealing">Solution Annealing</a><a href="stress-relieving">Stress Relieving</a><a href="flame-hardening">Flame Hardening</a>
+      <a href="heat-treatment">Heat Treatment</a><a aria-current="page" href="annealing">Annealing</a><a href="normalising">Normalising</a><a href="solution-annealing">Solution Annealing</a><a href="stress-relieving">Stress Relieving</a><a href="flame-hardening">Flame Hardening</a>
       <a href="material-testing">Material Testing</a></div></div>
     <div><div class="footer-col-title">Company</div><div class="footer-links"><a href="about">About Us</a><a href="industries">Industries</a><a href="process">Our Process</a><a href="services">Services</a><a href="faq">FAQ</a></div></div>
     <div><div class="footer-col-title">Get in touch</div><div class="footer-links"><a href="contact">Contact Us</a><a href="tel:+919825321695">Call the plant</a><a href="mailto:mettestlab@yahoo.com">Email us</a></div></div>

@@ -378,7 +378,9 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 }
 </style>
 <noscript><style>.marquee-track,.about-photo-strip.is-carousel .about-photo-track{animation:none!important;transform:none!important}.marquee-wrap>div[style],.about-photo-strip.is-carousel{overflow-x:auto!important}.marquee-group[aria-hidden],.about-photo-clones{display:none!important}.cycle-fade{opacity:1!important}</style></noscript>
-</head>
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="interior.css">
+<link rel="stylesheet" href="furnace.css"></head>
 <body>
 <nav class="nav">
   <a class="nav-brand" href="/" style="text-decoration:none">
@@ -390,38 +392,75 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
     </div>
     <div><div class="nav-wordmark">Met-Test Laboratories</div><div class="nav-sub">All Types of Material Heat Treatment</div></div>
   </a>
-  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services">Services</a><a href="process" class="active">Process</a><a href="industries">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="services">Services</a><a href="process" class="active" aria-current="page">Process</a><a href="industries">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
 </nav>
-<div><div class="sec-alt" id="process"><div class="sec-alt-inner" style="padding-top:7rem;padding-bottom:5rem">
-  <div class="sec-header">
-    <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">Our process</span></div>
-    <h1 class="sec-title">From receipt to<br>certified dispatch.</h1>
-    <div class="sec-body">A documented, repeatable five-stage workflow; every component leaves with full traceability.</div>
-  </div>
-  <div class="process-grid" id="processGrid">
-    <div class="process-connector"><div class="process-connector-fill" id="processConnectorFill"></div></div>
-    <div class="process-step" data-hours="1"><div class="process-circle"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5M16 5.2L8 9.7"/></svg></div><div class="process-num-label">01</div><h2 class="process-name">Receive & Inspect</h2><div class="process-desc">Every consignment is logged against its job card, photographed, and checked for dimensions, surface condition and transit damage before it is accepted. Material grade is confirmed against your documentation.</div><div class="process-duration">~1 hr</div></div>
-    <div class="process-step" data-hours="3"><div class="process-circle"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 14l2 2 4-4"/></svg></div><div class="process-num-label">02</div><h2 class="process-name">Engineering Review</h2><div class="process-desc">A metallurgist sets the cycle for your grade and section thickness: austenitising temperature, soak time, quench medium and tempering schedule. Fixturing and load orientation are planned to control distortion, and the QA checkpoints are agreed before the furnace is loaded.</div><div class="process-duration">2–3 hrs</div></div>
-    <div class="process-step" data-hours="10"><div class="process-circle"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M12 12c2-2.96 0-7-1-8 0 3.04-1.5 4.5-3 6s-2 4-2 5a6 6 0 1 0 12 0c0-1.53-.62-3.11-1.5-4C15.53 12 14 13 12 12z"/></svg></div><div class="process-num-label">03</div><h2 class="process-name">Heat Treatment</h2><div class="process-desc">The load is charged to whichever furnace suits its size, then held, quenched and tempered to the cycle set at review. Temperature is monitored throughout, and furnace, cycle and operator are recorded against the job card.</div><div class="process-duration">6–10 hrs</div></div>
-    <div class="process-step" data-hours="4"><div class="process-circle"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M5 21h14M6 18h6M9 9a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM11 7l4.5-4.5 2 2L13 9M15 18a6 6 0 0 0 0-12"/></svg></div><div class="process-num-label">04</div><h2 class="process-name">Test & Validate</h2><div class="process-desc">Hardness is verified on the treated part. Ultrasonic, magnetic particle or dye penetrant inspection is applied where the specification calls for it, and mechanical properties are confirmed on the 40 tonne universal testing machine.</div><div class="process-duration">3–4 hrs</div></div>
-    <div class="process-step" data-hours="2"><div class="process-circle"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM9 15l2 2 4-4"/></svg></div><div class="process-num-label">05</div><h2 class="process-name">Certify & Dispatch</h2><div class="process-desc">Results are compiled into a QA report and certificate of conformity, tied to the job card so the batch stays traceable after it leaves. Parts are then packed and released for collection or delivery.</div><div class="process-duration">1–2 hrs</div></div>
-  </div>
-
-  <div class="process-total">
-    <div class="process-total-label">Typical single-batch turnaround</div>
-    <div class="process-total-value"><span id="processTotalHours">20</span><span class="process-total-unit">hrs</span></div>
-    <div class="process-total-note">Standard components, single furnace cycle; start to certified dispatch. Larger batches or multi-cycle treatments run longer; express lanes available on request.</div>
-  </div>
-
-
-  <div class="pc-sec" id="thermal-cycle">
-    <div class="pc-head">
-      <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">Inside the furnace</span></div>
-      <div class="pc-title">A treatment is a sequence, not a heat.</div>
-      <div class="pc-body">Hardening and tempering is a controlled path through temperature and time. Temperatures and hold times change with the grade and the section thickness; the stages do not. This is the shape of a typical cycle.</div>
-    </div>
-    <div class="cycle-wrap" id="cycleWrap">
-      <svg class="cycle-svg" viewBox="0 0 1000 400" role="img" aria-label="Temperature against time for a typical hardening and tempering cycle: a ramp to around 850 degrees Celsius, a soak at temperature, an oil quench to near ambient, a ramp to around 560 degrees for tempering, a temper soak, then cooling in air.">
+<main class="furnace" id="process">
+<header class="opening"><figure><img width="1800" height="2400" src="img/gallery/04-charge-from-furnace-2400.webp" srcset="img/gallery/04-charge-from-furnace-480.webp 480w, img/gallery/04-charge-from-furnace-2400.webp 1800w" sizes="(max-width:700px) 100vw, (max-width:1500px) 64vw, 920px" alt="A glowing charge lifted from the furnace above the quench tank" loading="eager" fetchpriority="high" decoding="async"></figure>
+<div class="opening-copy"><p class="overline">Our process</p><h1>From receipt to<br>certified dispatch.</h1><p class="intro-text">A documented, repeatable five-stage workflow; every component leaves with full traceability.</p></div></header>
+<nav class="contents" aria-label="On this page"><a href="#thermal-cycle">Thermal cycle</a><a href="#workflow">Workflow</a><a href="#capacity">Plant and capacity</a><a href="#instruments">Test and validate</a><a href="#deliverables">Certify and dispatch</a></nav><section id="thermal-cycle" class="chapter lab">
+<header class="chapter-head"><p class="overline">Inside the furnace</p><h2>The hardening and tempering cycle</h2></header>
+<div class="exhibit"><div class="machine"><svg class="cutaway" viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pit-title pit-desc">
+ <title id="pit-title">Top-loading pit furnace and oil quench tank</title>
+ <desc id="pit-desc">Illustrative section through a vertical, refractory-lined chamber with electric elements. An overhead hoist lowers a loaded basket through the lid, transfers it to the adjacent oil tank, returns it for tempering, and lifts it for air cooling.</desc>
+ <defs>
+  <linearGradient id="steel" x2=".93" y2=".22"><stop stop-color="#3e484c"/><stop offset=".3" stop-color="#89918d"/><stop offset=".58" stop-color="#4c5453"/><stop offset="1" stop-color="#303536"/></linearGradient>
+  <linearGradient id="flange" x2="0" y2="1"><stop stop-color="#b0b4ae"/><stop offset=".35" stop-color="#697371"/><stop offset="1" stop-color="#333b3b"/></linearGradient>
+  <linearGradient id="chamber" x2="1" y2=".12"><stop stop-color="#3c322c"/><stop offset=".5" stop-color="#211f20"/><stop offset="1" stop-color="#504139"/></linearGradient>
+  <linearGradient id="oil" x2=".16" y2="1"><stop stop-color="#6a7977"/><stop offset=".22" stop-color="#435455"/><stop offset="1" stop-color="#253337"/></linearGradient>
+  <linearGradient id="charge-metal"><stop stop-color="#5a5550"/><stop offset=".27" stop-color="var(--edge)"/><stop offset=".51" stop-color="var(--hot)"/><stop offset=".9" stop-color="var(--hot)"/><stop offset="1" stop-color="#62544a"/></linearGradient>
+  <radialGradient id="heat-light"><stop stop-color="#f47330" stop-opacity=".48"/><stop offset=".74" stop-color="#cf4f16" stop-opacity=".18"/><stop offset="1" stop-color="#cf4f16" stop-opacity="0"/></radialGradient>
+  <pattern id="earth" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M-1 1l2-2m-1 11L10 0m-1 12l3-3" fill="none" stroke="#444747" stroke-width=".75"/></pattern>
+  <pattern id="lining" width="12" height="18" patternUnits="userSpaceOnUse"><rect width="12" height="18" fill="#766a5d"/><path d="M0 1h12M4 1v8M0 10h12m9 0v8" stroke="#453f39" stroke-width=".85"/></pattern>
+  <pattern id="mesh" width="9" height="10" patternUnits="userSpaceOnUse"><path d="M0 0l9 10m0-10L0 10" stroke="#d0b5a0" opacity=".53" stroke-width=".8"/></pattern>
+  <g id="ring"><path d="M-23 0v5c0 7 46 7 46 0V0" fill="url(#charge-metal)" stroke="#b6a08d" stroke-width=".7"/>
+   <ellipse rx="23" ry="5" fill="var(--hot)" stroke="var(--edge)" stroke-width="1.1"/><ellipse cy="-.5" rx="10" ry="2.5" fill="#332e2a" stroke="var(--edge)" stroke-width=".8"/></g>
+  <path id="element" d="M0 0l7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3 7 3-7 3"/>
+ </defs>
+ <!-- Overhead runway and the two vessels share a single floor datum. -->
+ <g fill="none" stroke="#89908d"><path d="M67 21H534v6H67Z" fill="#424a4a"/><path d="M75 20v-6h448v6m-436 8v9m422-9v9" stroke="#5c6462"/></g>
+ <path d="M17 181h69v140q0 19 19 22h113q18-2 18-22V181h110v134q0 18 17 20h140q17-1 17-20V181h59v174H17Z" fill="url(#earth)"/>
+ <path d="M14 181H579" stroke="#a3a69e" stroke-width="2"/>
+ <path d="M80 177h163v141q0 30-30 30H110q-30 0-30-30Z" fill="url(#steel)" stroke="#a3a9a2"/>
+ <path d="M88 178h146v139q0 23-23 23h-100q-23 0-23-23Z" fill="url(#lining)" stroke="#b1a18b"/>
+ <path d="M104 180h114v136q0 10-12 12h-90q-12-2-12-12Z" fill="url(#chamber)"/>
+ <ellipse cx="161" cy="179" rx="84" ry="13" fill="url(#flange)" stroke="#9c9d93"/>
+ <ellipse cx="161" cy="178" rx="58" ry="8" fill="#282728" stroke="#877a6c"/>
+ <ellipse cx="161" cy="263" rx="57" ry="74" fill="url(#heat-light)" id="radiance"/>
+ <g fill="none" stroke="#e28558" stroke-width="2" id="elements"><use href="#element" x="108" y="209"/><use href="#element" x="206" y="209"/></g>
+ <path d="M129 316h65m-58-1v7m51-7v7" fill="none" stroke="#918273" stroke-width="2"/>
+ <!-- Side tank: rear rim and fluid behind the load, glazing in front. -->
+ <path d="M348 179h168v135q0 20-22 20H370q-22 0-22-20Z" fill="url(#steel)" stroke="#a3a9a2"/>
+ <path d="M357 181h150v132q-1 12-15 13H372q-14 0-15-13Z" fill="#20292b"/>
+ <path d="M358 209h148v104q0 12-15 12H373q-15 0-15-12Z" fill="url(#oil)"/>
+ <ellipse cx="432" cy="180" rx="88" ry="13" stroke="#aab0a9" fill="url(#flange)"/>
+ <ellipse cx="432" cy="179" rx="73" ry="8" stroke="#596564" fill="#283032"/>
+ <g id="pit-lid" transform="translate(78 173) rotate(-85)">
+  <path d="M0-5Q80-23 165-5v7Q83 18 0 2Z" fill="url(#steel)" stroke="#9ca19b"/>
+  <ellipse cx="82" cy="-5" rx="82" ry="10" fill="#6b726e" stroke="#b0b2a8"/>
+  <path d="M53-7q30-10 57 0m-84 4q15-4 26-4" stroke="#969b93" fill="none"/>
+  <circle r="5" fill="#353b3b" stroke="#babbb2"/>
+ </g>
+ <g id="trolley" transform="translate(161 0)">
+  <rect x="-15" y="24" width="30" height="13" rx="2" fill="url(#steel)" stroke="#a2a7a1"/>
+  <circle cx="-10" cy="26" r="3" fill="#222728"/><circle cx="10" cy="26" r="3" fill="#222728"/>
+  <path id="cable" d="M0 38V63" fill="none" stroke="#a4a99f" stroke-width="1.5"/>
+  <path id="hook" d="M0-6v5q0 6 5 4l2-3" transform="translate(0 63)" stroke="#d0c8b9" fill="none" stroke-width="2"/>
+ </g>
+ <g id="basket" transform="translate(161 274)">
+  <path d="M-28 0L-3-24q3-5 6 0L28 0" fill="none" stroke="#c4b9a8" stroke-width="1.8"/>
+  <ellipse rx="32" ry="6" fill="#343638" stroke="#bcb4a4"/>
+  <use href="#ring" y="35"/><use href="#ring" y="23"/><use href="#ring" y="11"/><use href="#ring" y="0"/>
+  <path d="M-32 0q32 12 64 0l-3 43q-27 12-58 0Z" fill="url(#mesh)" stroke="#b7aa9b" stroke-width="1.2"/>
+  <g fill="none" stroke="#b9b1a4" stroke-width="2"><path d="M-31 2l3 40q29 11 56 0l3-40M-17 5l1 41M0 6v43M17 5l-1 41M-30 23q30 10 60 0"/></g>
+ </g>
+ <path d="M358 209h148v104q0 12-15 12H373q-15 0-15-12Z" fill="#83b0aa" opacity=".14"/>
+ <path id="surface" d="M358 209q18-2 37 0t37 0t37 0t37 0" fill="none" stroke="#afc7bc" stroke-width="1.4"/>
+ <g fill="none" stroke="#8b938c" stroke-width="1"><path d="M108 239H74l-16-17H18"/><path d="M501 258h35l12-12h35"/></g>
+ <g font-family="Inter,sans-serif" fill="#c7cdca" font-size="13"><text x="17" y="215">Elements</text><text x="581" y="239" text-anchor="end">Oil</text></g>
+ <g font-family="Inter,sans-serif" font-size="15" fill="#d0d3ce" text-anchor="middle"><text x="161" y="374">Pit furnace</text><text x="432" y="374">Oil quench tank</text></g>
+</svg>
+<div class="phase-read"><div><span id="phase-read">Ramp</span><span id="action-read">Lowering the charge basket</span></div><span id="temperature">≈ 30 °C</span></div></div>
+<div class="graph"><svg class="cycle-svg" viewBox="0 0 1000 400" role="img" aria-label="Temperature against time for a typical hardening and tempering cycle: a ramp to around 850 degrees Celsius, a soak at temperature, an oil quench to near ambient, a ramp to around 560 degrees for tempering, a temper soak, then cooling in air.">
         <line class="cycle-grid" x1="76" y1="264.8" x2="968" y2="264.8"/>
         <line class="cycle-grid" x1="76" y1="209.6" x2="968" y2="209.6"/>
         <line class="cycle-grid" x1="76" y1="154.4" x2="968" y2="154.4"/>
@@ -440,7 +479,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
         <line class="cycle-phase-line cycle-fade" x1="470" y1="36" x2="470" y2="320"/>
         <line class="cycle-phase-line cycle-fade" x1="565" y1="36" x2="565" y2="320"/>
         <line class="cycle-phase-line cycle-fade" x1="855" y1="36" x2="855" y2="320"/>
-        <path class="cycle-curve" id="cycleCurve" d="M76,311.7 L300,85.4 L470,85.4 L520,303.4 L565,303.4 L700,165.4 L855,165.4 L968,295.2"/>
+        <path class="cycle-base" d="M76,311.7 L300,85.4 L470,85.4 L520,303.4 L565,303.4 L700,165.4 L855,165.4 L968,295.2"/>
         <g class="cycle-fade">
           <circle class="cycle-dot" cx="385" cy="85.4" r="3.5"/>
           <text class="cycle-anno" x="385" y="59.400000000000006" text-anchor="middle">Austenitising</text>
@@ -459,18 +498,17 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
         <text class="cycle-phase cycle-fade" x="710" y="350" text-anchor="middle">Temper</text>
         <text class="cycle-phase cycle-fade" x="911" y="350" text-anchor="middle">Cool</text>
         <text class="cycle-tick cycle-fade" x="968" y="376" text-anchor="end">time →</text>
-      </svg>
-      <div class="cycle-legend">Illustrative. Your cycle is set at engineering review against the grade, section thickness and the specification you supply.</div>
-    </div>
-  </div>
-
-  <div class="pc-sec" id="capacity">
-    <div class="pc-head">
-      <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">Plant and capacity</span></div>
-      <div class="pc-title">Will your part fit?</div>
-      <div class="pc-body">Fifteen furnaces across five configurations. The largest box furnace takes components up to six metres long; the deepest pit furnace takes a metre and a half of vertical section.</div>
-    </div>
-    <div class="cap-scroll">
+      <path id="trace" pathLength="1" d="M76,311.7 L300,85.4 L470,85.4 L520,303.4 L565,303.4 L700,165.4 L855,165.4 L968,295.2"/><circle id="probe" r="6" cx="76" cy="311.7"/></svg></div></div>
+<div class="cycle-console" hidden>
+<div class="phase-controls" role="group" aria-label="Select a cycle phase"><button class="phase" type="button" data-phase="0" aria-pressed="true">Ramp</button><button class="phase" type="button" data-phase="1" aria-pressed="false">Soak</button><button class="phase" type="button" data-phase="2" aria-pressed="false">Quench</button><button class="phase" type="button" data-phase="3" aria-pressed="false">Temper</button><button class="phase" type="button" data-phase="4" aria-pressed="false">Cool</button></div>
+<label class="range"><span class="sr-only">Cycle position</span><input type="range" id="cycle-range" min="0" max="1000" value="0" step="1"></label></div>
+<div class="exhibit-caption"><p class="figure-note">Illustrative. Your cycle is set at engineering review against the grade, section thickness and the specification you supply.</p></div></section><section id="workflow" class="chapter workflow"><div class="workflow-lead"><header class="chapter-head"><p class="overline">Our process</p><h2>From receipt to certified dispatch.</h2></header>
+<figure><img width="2400" height="1350" src="img/gallery/10-workshop-floor-2400.webp" srcset="img/gallery/10-workshop-floor-480.webp 480w, img/gallery/10-workshop-floor-2400.webp 2400w" sizes="(max-width:700px) 100vw, (max-width:1500px) 64vw, 920px" alt="The main workshop floor" loading="lazy" decoding="async"></figure><div class="process-total">
+    <div class="process-total-label">Typical single-batch turnaround</div>
+    <div class="process-total-value"><span id="processTotalHours">20</span><span class="process-total-unit">hrs</span></div>
+    <div class="process-total-note">Standard components, single furnace cycle; start to certified dispatch. Larger batches or multi-cycle treatments run longer; express lanes available on request.</div>
+  </div></div><ol><li><div class="step-meta"><span>01</span><span>~1 hr</span></div><h3>Receive & Inspect</h3><p>Every consignment is logged against its job card, photographed, and checked for dimensions, surface condition and transit damage before it is accepted. Material grade is confirmed against your documentation.</p></li><li><div class="step-meta"><span>02</span><span>2–3 hrs</span></div><h3>Engineering Review</h3><p>A metallurgist sets the cycle for your grade and section thickness: austenitising temperature, soak time, quench medium and tempering schedule. Fixturing and load orientation are planned to control distortion, and the QA checkpoints are agreed before the furnace is loaded.</p></li><li><div class="step-meta"><span>03</span><span>6–10 hrs</span></div><h3>Heat Treatment</h3><p>The load is charged to whichever furnace suits its size, then held, quenched and tempered to the cycle set at review. Temperature is monitored throughout, and furnace, cycle and operator are recorded against the job card.</p></li><li><div class="step-meta"><span>04</span><span>3–4 hrs</span></div><h3>Test & Validate</h3><p>Hardness is verified on the treated part. Ultrasonic, magnetic particle or dye penetrant inspection is applied where the specification calls for it, and mechanical properties are confirmed on the 40 tonne universal testing machine.</p></li><li><div class="step-meta"><span>05</span><span>1–2 hrs</span></div><h3>Certify & Dispatch</h3><p>Results are compiled into a QA report and certificate of conformity, tied to the job card so the batch stays traceable after it leaves. Parts are then packed and released for collection or delivery.</p></li></ol></section><section id="capacity" class="chapter data-section"><header class="chapter-head"><p class="overline">Plant and capacity</p><h2>Will your part fit?</h2><p>Fifteen furnaces across five configurations. The largest box furnace takes components up to six metres long; the deepest pit furnace takes a metre and a half of vertical section.</p></header><div class="data">
+    <div class="cap-scroll" tabindex="0" role="region" aria-label="Furnace capacity">
       <table class="cap-table">
         <thead><tr><th>Furnace</th><th>Working dimensions</th><th>Max temperature</th><th>Heating</th><th>Units</th></tr></thead>
         <tbody>
@@ -488,14 +526,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       <div class="pc-card"><div class="pc-card-name">Induction hardening machine</div><div class="pc-card-detail">For shafts, journals and wear faces</div><div class="pc-card-spec">Ø700 × 1500 mm</div></div>
     </div>
     <div class="pc-note">Working dimensions are the usable envelope inside the furnace. If your component is close to a limit, send the drawing and we will confirm before you ship.</div>
-  </div>
-
-  <div class="pc-sec" id="instruments">
-    <div class="pc-head">
-      <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">Test and validate</span></div>
-      <div class="pc-title">Every figure on a certificate traces back to an instrument.</div>
-      <div class="pc-body">Hardness is checked on every batch. Non-destructive inspection is applied where your specification calls for it, in-house, on the equipment below.</div>
-    </div>
+  </div></section><section id="instruments" class="chapter data-section"><header class="chapter-head"><p class="overline">Test and validate</p><h2>Every figure on a certificate traces back to an instrument.</h2><p>Hardness is checked on every batch. Non-destructive inspection is applied where your specification calls for it, in-house, on the equipment below.</p></header><div class="data">
     <div class="pc-grid">
       <div class="pc-card"><div class="pc-card-name">Universal testing machine</div><div class="pc-card-detail">Tensile and mechanical property confirmation</div><div class="pc-card-spec">40 tonne</div></div>
       <div class="pc-card"><div class="pc-card-name">Brinell hardness tester</div><div class="pc-card-detail">Bulk hardness on castings and forgings</div><div class="pc-card-spec">to 3 tonne</div></div>
@@ -506,26 +537,17 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       <div class="pc-card"><div class="pc-card-name">Magnetic particle inspection</div><div class="pc-card-detail">Surface and near-surface cracks in ferrous work</div><div class="pc-card-spec">Magnaflux Y2</div></div>
       <div class="pc-card"><div class="pc-card-name">Dye penetrant inspection</div><div class="pc-card-detail">Surface-breaking defects on finished components</div></div>
     </div>
-  </div>
-
-  <div class="pc-sec" id="deliverables">
-    <div class="pc-head">
-      <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">Certify and dispatch</span></div>
-      <div class="pc-title">What leaves with your parts.</div>
-      <div class="pc-body">Treated components are only half of it. Every batch is released with the paperwork that lets you put it into production, and that record stays on file afterwards.</div>
-    </div>
+  </div></section><section id="deliverables" class="chapter data-section"><header class="chapter-head"><p class="overline">Certify and dispatch</p><h2>What leaves with your parts.</h2><p>Treated components are only half of it. Every batch is released with the paperwork that lets you put it into production, and that record stays on file afterwards.</p></header><div class="data">
     <div class="pc-grid">
       <div class="pc-card"><div class="pc-card-name">QA and test report</div><div class="pc-card-detail">Measured hardness and the results of every test performed on the batch.</div></div>
       <div class="pc-card"><div class="pc-card-name">Certificate of conformity</div><div class="pc-card-detail">The treatment carried out, stated against the specification you supplied.</div></div>
       <div class="pc-card"><div class="pc-card-name">Traceability record</div><div class="pc-card-detail">The job card tying the batch to its furnace, cycle and operator.</div></div>
     </div>
     <div class="pc-note">Need a specific certificate format, a witnessed test, or third-party inspection? Ask at enquiry and it is built into the job card.</div>
-  </div>
-
-  <div class="process-capabilities">
+  </div></section><div class="process-capabilities">
     <div class="process-capabilities-header">
-      <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span class="sec-eyebrow-text">Capabilities behind the process</span></div>
-      <div class="process-capabilities-title">The scale that makes it possible.</div>
+      <div class="sec-eyebrow"><span class="sec-eyebrow-text">Capabilities behind the process</span></div>
+      <h2>The scale that makes it possible.</h2>
     </div>
     <div class="stats-row">
       <div class="stat-cell"><div class="stat-num" data-target="15" data-suffix="+">15<sup>+</sup></div><div class="stat-label">Heat Treatment Furnaces</div><div class="stat-desc">Atmosphere, vacuum, distilled water bath &amp; induction</div></div>
@@ -533,10 +555,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
       <div class="stat-cell"><div class="stat-num" data-target="25" data-suffix="+">25<sup>+</sup></div><div class="stat-label">Years of Expertise</div><div class="stat-desc">Deep metallurgical domain knowledge</div></div>
       <div class="stat-cell"><div class="stat-num" data-target="24" data-suffix="h">24<sup>h</sup></div><div class="stat-label">Express Turnaround</div><div class="stat-desc">For urgent production requirements</div></div>
     </div>
-  </div>
-</div></div>
-
-</div><footer class="footer"><div class="footer-inner">
+  </div></main><script src="furnace.js" defer></script><footer class="footer"><div class="footer-inner">
   <div class="footer-top">
     <div>
       <div class="footer-logo-row">
@@ -560,7 +579,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 <a href="hardening-and-tempering">Hardening &amp; Tempering</a>
       <a href="heat-treatment">Heat Treatment</a><a href="annealing">Annealing</a><a href="normalising">Normalising</a><a href="solution-annealing">Solution Annealing</a><a href="stress-relieving">Stress Relieving</a><a href="flame-hardening">Flame Hardening</a>
       <a href="material-testing">Material Testing</a></div></div>
-    <div><div class="footer-col-title">Company</div><div class="footer-links"><a href="about">About Us</a><a href="industries">Industries</a><a href="process">Our Process</a><a href="services">Services</a><a href="faq">FAQ</a></div></div>
+    <div><div class="footer-col-title">Company</div><div class="footer-links"><a href="about">About Us</a><a href="industries">Industries</a><a aria-current="page" href="process">Our Process</a><a href="services">Services</a><a href="faq">FAQ</a></div></div>
     <div><div class="footer-col-title">Get in touch</div><div class="footer-links"><a href="contact">Contact Us</a><a href="tel:+919825321695">Call the plant</a><a href="mailto:mettestlab@yahoo.com">Email us</a></div></div>
   </div>
   <div class="footer-bottom">
@@ -859,42 +878,7 @@ document.querySelectorAll('.svc-detail-media, .about-story-media').forEach(media
 });
 </script>
 
-<script>
-// Thermal cycle: draw the curve once it scrolls into view.
-// stroke-dashoffset only affects painting, so the draw stays off the main
-// thread's layout work. Reduced motion gets the finished curve immediately.
-(function(){
-  var wrap = document.getElementById('cycleWrap');
-  var curve = document.getElementById('cycleCurve');
-  if (!wrap || !curve || !curve.getTotalLength) return;
 
-  var len = curve.getTotalLength();
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (still) { wrap.classList.add('is-drawn'); return; }
-
-  curve.style.strokeDasharray = len;
-  curve.style.strokeDashoffset = len;
-
-  function draw(){
-    curve.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(.22,.7,.3,1)';
-    curve.style.strokeDashoffset = '0';
-    // Labels and callouts arrive as the line reaches them rather than all at once.
-    setTimeout(function(){ wrap.classList.add('is-drawn'); }, 700);
-  }
-
-  if ('IntersectionObserver' in window) {
-    var seen = false;
-    new IntersectionObserver(function(entries, o){
-      entries.forEach(function(e){
-        if (e.isIntersecting && !seen) { seen = true; draw(); o.disconnect(); }
-      });
-    }, { threshold: 0.25 }).observe(wrap);
-  } else {
-    draw();
-  }
-})();
-</script>
 
 <script>function toggleNav(){var l=document.getElementById('navLinks'),b=document.querySelector('.nav-toggle');if(!l)return;var o=l.classList.toggle('open');if(b)b.setAttribute('aria-expanded',o?'true':'false');}</script>
 </body>

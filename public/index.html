@@ -434,7 +434,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
 }
 </script>
 <noscript><style>.marquee-track,.about-photo-strip.is-carousel .about-photo-track{animation:none!important;transform:none!important}.marquee-wrap>div[style],.about-photo-strip.is-carousel{overflow-x:auto!important}.marquee-group[aria-hidden],.about-photo-clones{display:none!important}.cycle-fade{opacity:1!important}</style></noscript>
-</head>
+<link rel="stylesheet" href="navigation.css"></head>
 <body>
 <nav class="nav">
   <a class="nav-brand" href="/" style="text-decoration:none">
@@ -446,7 +446,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
     </div>
     <div><div class="nav-wordmark">Met-Test Laboratories</div><div class="nav-sub">All Types of Material Heat Treatment</div></div>
   </a>
-  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/" class="active">Home</a><a href="services">Services</a><a href="process">Process</a><a href="industries">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="nav-links" id="navLinks"><a href="/" class="active" aria-current="page">Home</a><a href="services">Services</a><a href="process">Process</a><a href="industries">Industries</a><a href="about">About</a><a href="contact">Contact</a></div>
 </nav>
 <div class="hero">
   <video class="hero-video" id="heroVideo" autoplay muted loop playsinline webkit-playsinline preload="auto">
@@ -454,12 +454,12 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-ser
   </video>
   <div class="hero-video-overlay"></div>
   <div class="hero-inner">
-    <div class="hero-eyebrow"><div class="hero-dot"></div><span class="hero-eyebrow-text">Material heat treatment for parts that can’t fail</span><div class="hero-divider"></div></div>
+    <div class="hero-eyebrow"><span class="hero-eyebrow-text">Material heat treatment for parts that can’t fail</span></div>
     <h1>Where Steel<br>Meets<br><span class="accent-line">Precision.</span></h1>
     <p class="hero-sub">Hardening &amp; Tempering, Induction Hardening, Material Testing, and Custom Inductor Manufacturing; certified, repeatable, built for industries that cannot afford failure.</p>
     <div class="hero-actions">
-      <button type="button" class="btn-primary" onclick="openContactModal()" style="cursor:pointer"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Contact Us</button>
-      <a class="btn-ghost" href="services"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M12 5v14M18 13l-6 6M6 13l6 6"/></svg> Explore Services</a>
+      <button type="button" class="btn-primary" onclick="openContactModal()" style="cursor:pointer">Contact Us</button>
+      <a class="btn-ghost" href="services">Explore Services</a>
     </div>
     <div class="hero-certs">
       <span class="cert-pill">ISO 9001</span><span class="cert-pill">ASME · ABS</span><span class="cert-pill">IATF 16949</span>

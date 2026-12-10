@@ -78,6 +78,10 @@ for (const p of pages) {
   for (const m of h.matchAll(/url\(([^)]+)\)/g)) {
     const u = m[1].replace(/['"]/g, '').trim();
     if (!u || /^(https?:|data:)/.test(u)) continue;
+    if (u.startsWith('#')) {
+      if (!h.includes(`id="${u.slice(1)}"`)) add('ERROR', p, `SVG reference missing: ${u}`);
+      continue;
+    }
     if (!fs.existsSync(path.join(DIR, u))) add('ERROR', p, `css asset missing: ${u}`);
   }
 
@@ -185,7 +189,7 @@ for (const [name, start, end] of [
     const norm = {};
     for (const p of pages) {
       const r = region(html[p], start, end);
-      if (r) (norm[sha(r.replace(/ class="active"/g, ''))] ||= []).push(p);
+      if (r) (norm[sha(r.replace(/ class="active"| aria-current="(?:page|location)"/g, ''))] ||= []).push(p);
     }
     if (Object.keys(norm).length > 1) {
       add('ERROR', 'ALL', `${name} differs across pages: ` +
